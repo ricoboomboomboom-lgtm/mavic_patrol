@@ -18,19 +18,41 @@
     return name;
   }
   function PanelLink() {
+    this.serverName = panelRobotName();
+    this.queue = [];
+    this.receive = function () {};
+    this.socket = null;
+    this.timer = null;
+    this.connect();
+  }
+  PanelLink.prototype.socketUrl = function () {
     var href = window.location.href;
     var cut = href.indexOf("/robot_windows/");
     if (cut < 0)
       cut = href.indexOf("/~WEBOTS_HOME/");
-    var base = cut >= 0 ? href.slice(0, cut + 1) : (window.location.protocol + "//" + window.location.host + "/");
-    this.serverName = panelRobotName();
-    this.queue = [];
-    this.receive = function () {};
+    if (cut >= 0)
+      return href.slice(0, cut + 1).replace(/^http/, "ws");
+    return "ws://127.0.0.1:1234/";
+  };
+  PanelLink.prototype.schedule = function () {
     var link = this;
+    if (this.timer)
+      return;
+    this.timer = setTimeout(function () {
+      link.timer = null;
+      link.connect();
+    }, 1000);
+  };
+  PanelLink.prototype.connect = function () {
+    var link = this;
+    if (this.socket && (this.socket.readyState === 0 || this.socket.readyState === 1))
+      return;
     try {
-      this.socket = new WebSocket(base.replace(/^http/, "ws"));
+      this.socket = new WebSocket(this.socketUrl());
     } catch (error) {
-      this.socket = { readyState: 3, send: function () {} };
+      this.socket = null;
+      this.schedule();
+      return;
     }
     this.socket.onopen = function () {
       link.socket.send("robot:" + link.serverName + ":init robot window");
@@ -38,9 +60,10 @@
     };
     this.socket.onmessage = function (event) { link.onMessage(event.data); };
     this.socket.onerror = function () {};
-  }
+    this.socket.onclose = function () { link.schedule(); };
+  };
   PanelLink.prototype.flush = function () {
-    if (!this.serverName || this.socket.readyState !== 1)
+    if (!this.serverName || !this.socket || this.socket.readyState !== 1)
       return;
     while (this.queue.length)
       this.socket.send("robot:" + this.serverName + ":" + this.queue.shift());
@@ -174,6 +197,8 @@
   #start { background: var(--go); }
   #again { background: var(--again); }
   #abort { background: var(--stop); }
+  #open-scene { width: 100%; margin-top: 10px; background: #31506a; }
+  #scene { margin-bottom: 12px; }
   button:disabled { opacity: 0.38; cursor: default; }
   .hint { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
   .map-head { display: block; }
@@ -221,11 +246,36 @@
   <div class="shell">
     <header>
       <div>
-        <div class="kicker">Mavic 2 Pro · версия 2</div>
+        <div class="kicker">Mavic 2 Pro · версия 3</div>
         <h1>Задание</h1>
       </div>
       <div id="live" data-tone="idle"><span id="dot"></span><span id="status">Ожидание контроллера</span></div>
     </header>
+    <div id="scene" class="card">
+      <div class="group" style="margin-top:0">
+        <h2>Сцена</h2>
+        <label for="world">Карта</label>
+        <select id="world">
+          <option value="mavic_arena.wbt">Полигон</option>
+          <option value="mavic_terrain.wbt">Холмы и лес</option>
+          <option value="mavic_city.wbt">Город</option>
+          <option value="mavic_shore.wbt">Набережная</option>
+          <option value="mavic_river.wbt">Река и мост</option>
+          <option value="mavic_village.wbt">Посёлок</option>
+          <option value="mavic_port.wbt">Порт</option>
+          <option value="mavic_canyon.wbt">Ущелье</option>
+          <option value="mavic_fields.wbt">Поля</option>
+          <option value="mavic_island.wbt">Остров</option>
+        </select>
+        <label>Кто управляет</label>
+        <div class="modes" id="flight-modes">
+          <button type="button" class="tile on" data-flight="patrol"><b>Патруль</b><span>задание на этой панели</span></button>
+          <button type="button" class="tile" data-flight="manual"><b>Пульт TX12</b><span>стики и кнопки</span></button>
+        </div>
+        <button id="open-scene" type="button">Открыть карту</button>
+        <p id="scene-status" class="hint">Выберите карту. Кнопка закроет текущую симуляцию этой сборки и откроет выбранную.</p>
+      </div>
+    </div>
     <div id="patrol" class="card">
       <p class="lead">Дрон ждёт на площадке. Выберите режим, поправьте числа и нажмите «Старт».</p>
       <div class="modes" id="modes">
@@ -309,7 +359,7 @@
     </div>
     <div id="manual" class="card">
       <p>Сейчас включён пульт TX12. Кнопка 0 включает моторы, кнопка 1 даёт взлёт. Посадка — левый стик вниз, пока в консоли не появится LANDED.</p>
-      <p>Режимы разведки задаются на этой панели, когда в запуске выбран патруль.</p>
+      <p>Режимы разведки задаются на этой панели, когда в блоке «Кто управляет» выбран патруль и карта открыта.</p>
     </div>
   </div>
   <script>
@@ -325,6 +375,8 @@
     let eventWorldStart = { x: 0, y: 0 };
     let dirty = false;
     let manualMode = false;
+    let flightChoice = "patrol";
+    let flightTouched = false;
     let phase = "WAIT";
     let passText = "";
     let heldError = "";
@@ -341,7 +393,7 @@
       ["spacing", "width", "radius", "laps", "center", "points", "map"].forEach((name) => {
         document.getElementById(name + "-field").classList.toggle("hidden", fields[mode].indexOf(name) < 0);
       });
-      document.querySelectorAll(".tile").forEach((tile) => {
+      document.querySelectorAll("#modes .tile").forEach((tile) => {
         const on = tile.getAttribute("data-mode") === mode;
         tile.classList.toggle("on", on);
         tile.setAttribute("aria-pressed", on ? "true" : "false");
@@ -668,9 +720,70 @@
       window.robotWindow.send(startMessage());
     }
 
+    function programPanel() {
+      return window.location.href.indexOf("/robot_windows/") < 0;
+    }
+
+    function highlightFlight() {
+      document.querySelectorAll("#flight-modes .tile").forEach((tile) => {
+        const on = tile.getAttribute("data-flight") === flightChoice;
+        tile.classList.toggle("on", on);
+        tile.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    function onHost(event) {
+      let data = event.data;
+      if (typeof data === "string") {
+        try { data = JSON.parse(data); } catch (error) { return; }
+      }
+      if (!data || !data.cmd)
+        return;
+      if (data.cmd === "choice") {
+        const world = document.getElementById("world");
+        if (data.map && world.querySelector("option[value='" + data.map + "']"))
+          world.value = data.map;
+        if (!flightTouched && (data.flight === "patrol" || data.flight === "manual")) {
+          flightChoice = data.flight;
+          highlightFlight();
+        }
+      }
+      if (data.cmd === "scene") {
+        document.getElementById("scene-status").textContent = data.text || "";
+        document.getElementById("open-scene").disabled = !!data.busy;
+      }
+    }
+
+    function openScene() {
+      const status = document.getElementById("scene-status");
+      if (!(window.chrome && window.chrome.webview)) {
+        status.textContent = "Карта открывается из окна программы «Панель БПЛА».";
+        return;
+      }
+      document.getElementById("open-scene").disabled = true;
+      status.textContent = "Открываю карту…";
+      window.chrome.webview.postMessage(JSON.stringify({
+        cmd: "open",
+        map: document.getElementById("world").value,
+        flight: flightChoice
+      }));
+    }
+
     window.onload = () => {
+      if (!programPanel())
+        document.getElementById("scene").style.display = "none";
+      else if (window.chrome && window.chrome.webview)
+        window.chrome.webview.addEventListener("message", onHost);
+      document.getElementById("open-scene").addEventListener("click", openScene);
+      document.querySelectorAll("#flight-modes .tile").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          flightTouched = true;
+          flightChoice = tile.getAttribute("data-flight");
+          highlightFlight();
+        });
+      });
       document.getElementById("mode").addEventListener("change", () => { markDirty(); showFields(); });
-      document.querySelectorAll(".tile").forEach((tile) => {
+      document.querySelectorAll("#modes .tile").forEach((tile) => {
         tile.addEventListener("click", () => {
           document.getElementById("mode").value = tile.getAttribute("data-mode");
           markDirty();
@@ -759,6 +872,10 @@
       window.robotWindow.receive = (message) => {
         if (message === "ready manual") {
           manualMode = true;
+          if (!flightTouched) {
+            flightChoice = "manual";
+            highlightFlight();
+          }
           document.getElementById("patrol").style.display = "none";
           document.getElementById("manual").style.display = "block";
           document.getElementById("status").textContent = "Пульт TX12";
@@ -768,6 +885,10 @@
         if (manualMode)
           return;
         if (message.indexOf("cfg|") === 0) {
+          if (!flightTouched) {
+            flightChoice = "patrol";
+            highlightFlight();
+          }
           if (!dirty)
             fill(message);
           document.getElementById("patrol").style.display = "block";

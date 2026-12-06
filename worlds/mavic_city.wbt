@@ -1,17 +1,16 @@
 #VRML_SIM R2025a utf8
 
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Asphalt.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/buildings/protos/SimpleBuilding.proto"
+EXTERNPROTO "../projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+EXTERNPROTO "../projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "../projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "../projects/appearances/protos/Asphalt.proto"
+EXTERNPROTO "../projects/objects/buildings/protos/SimpleBuilding.proto"
 
 WorldInfo {
   info [
-    "500 x 500 m demonstration map. Flat takeoff square, 96 m, at the origin."
-    "Launch bat chooses mavic_manual (TX12) or mavic2pro_controller (patrol)."
-    "Patrol takes off to 1 m, scans a 10 x 10 m rectangle, returns, and lands."
-    "Street grid. Building walls and roofs collide."
+    "500 x 500 m. Flat takeoff square about 44 m at the origin."
+    "The ready route goes east along y=-10 and meets one solid obstacle just outside the pad."
+    "Blocks and courtyards around a cross of avenues. One tower in the north-east is above 80 m."
   ]
   title "Город 500 м"
   basicTimeStep 8
@@ -37,10 +36,10 @@ Solid {
   name "ground"
   children [
     Shape {
-      appearance Asphalt {
-        textureTransform TextureTransform {
-          scale 70 70
-        }
+      appearance PBRAppearance {
+        baseColor 0.34 0.35 0.33
+        metalness 0
+        roughness 1
       }
       geometry Box { size 500 500 0.4 }
     }
@@ -48,187 +47,19 @@ Solid {
   boundingObject Box { size 500 500 0.4 }
 }
 Solid {
-  name "sidewalks"
+  name "dressing"
   children [
     Pose {
-      translation -187.50 0.00 0.03
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 3.20 500.00 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation 0.00 -187.50 0.03
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 500.00 3.20 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation -187.50 0.00 0.05
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 0.18 500.00 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation 0.00 -187.50 0.05
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 500.00 0.18 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation -125.00 0.00 0.03
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 3.20 500.00 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation 0.00 -125.00 0.03
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 500.00 3.20 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation -125.00 0.00 0.05
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 0.18 500.00 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation 0.00 -125.00 0.05
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 500.00 0.18 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation -62.50 0.00 0.03
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 3.20 500.00 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation 0.00 -62.50 0.03
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 500.00 3.20 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation -62.50 0.00 0.05
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 0.18 500.00 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation 0.00 -62.50 0.05
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 500.00 0.18 0.02 }
-        }
-      ]
-    }
-    Pose {
       translation 0.00 0.00 0.03
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
+            baseColor 0.62 0.62 0.58
             metalness 0
             roughness 1
           }
-          geometry Box { size 3.20 500.00 0.02 }
-        }
-      ]
-    }
-    Pose {
-      translation 0.00 0.00 0.03
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
-            metalness 0
-            roughness 1
-          }
-          geometry Box { size 500.00 3.20 0.02 }
+          geometry Box { size 52.00 52.00 0.02 }
         }
       ]
     }
@@ -236,2713 +67,3218 @@ Solid {
       translation 0.00 0.00 0.05
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
+            baseColor 0.45 0.45 0.43
             metalness 0
             roughness 1
           }
-          geometry Box { size 0.18 500.00 0.02 }
+          geometry Box { size 44.00 44.00 0.02 }
         }
       ]
     }
     Pose {
-      translation 0.00 0.00 0.05
+      translation 0.00 -10.00 0.02
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
+            baseColor 0.32 0.32 0.31
             metalness 0
             roughness 1
           }
-          geometry Box { size 500.00 0.18 0.02 }
+          geometry Box { size 160.00 7.00 0.02 }
         }
       ]
     }
     Pose {
-      translation 62.50 0.00 0.03
+      translation 30.00 8.00 0.02
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
+            baseColor 0.32 0.32 0.31
             metalness 0
             roughness 1
           }
-          geometry Box { size 3.20 500.00 0.02 }
+          geometry Box { size 7.00 70.00 0.02 }
         }
       ]
     }
     Pose {
-      translation 0.00 62.50 0.03
+      translation 0.00 0.00 0.02
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
+            baseColor 0.32 0.32 0.31
             metalness 0
             roughness 1
           }
-          geometry Box { size 500.00 3.20 0.02 }
+          geometry Box { size 7.00 90.00 0.02 }
         }
       ]
     }
     Pose {
-      translation 62.50 0.00 0.05
+      translation -206.00 -142.00 7.03
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
+            baseColor 0.11 0.35 0.09
             metalness 0
             roughness 1
           }
-          geometry Box { size 0.18 500.00 0.02 }
+          geometry Cone { bottomRadius 2.35 height 4.49 }
         }
       ]
     }
     Pose {
-      translation 0.00 62.50 0.05
+      translation -205.60 -142.30 7.93
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
+            baseColor 0.12 0.40 0.09
             metalness 0
             roughness 1
           }
-          geometry Box { size 500.00 0.18 0.02 }
+          geometry Cone { bottomRadius 1.70 height 3.14 }
         }
       ]
     }
     Pose {
-      translation 125.00 0.00 0.03
+      translation 0.00 -142.00 7.51
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
+            baseColor 0.13 0.34 0.12
             metalness 0
             roughness 1
           }
-          geometry Box { size 3.20 500.00 0.02 }
+          geometry Cone { bottomRadius 2.52 height 4.76 }
         }
       ]
     }
     Pose {
-      translation 0.00 125.00 0.03
+      translation 0.40 -142.30 8.46
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
+            baseColor 0.12 0.39 0.09
             metalness 0
             roughness 1
           }
-          geometry Box { size 500.00 3.20 0.02 }
+          geometry Cone { bottomRadius 1.82 height 3.33 }
         }
       ]
     }
     Pose {
-      translation 125.00 0.00 0.05
+      translation 160.00 -142.00 6.80
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
+            baseColor 0.15 0.23 0.10
             metalness 0
             roughness 1
           }
-          geometry Box { size 0.18 500.00 0.02 }
+          geometry Cone { bottomRadius 2.27 height 4.36 }
         }
       ]
     }
     Pose {
-      translation 0.00 125.00 0.05
+      translation 160.40 -142.30 7.67
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
+            baseColor 0.12 0.28 0.09
             metalness 0
             roughness 1
           }
-          geometry Box { size 500.00 0.18 0.02 }
+          geometry Cone { bottomRadius 1.64 height 3.05 }
         }
       ]
     }
     Pose {
-      translation 187.50 0.00 0.03
+      translation 160.00 0.00 6.81
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
+            baseColor 0.11 0.29 0.11
             metalness 0
             roughness 1
           }
-          geometry Box { size 3.20 500.00 0.02 }
+          geometry Cone { bottomRadius 2.28 height 4.36 }
         }
       ]
     }
     Pose {
-      translation 0.00 187.50 0.03
+      translation 160.40 -0.30 7.68
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.62 0.62 0.60
+            baseColor 0.12 0.34 0.09
             metalness 0
             roughness 1
           }
-          geometry Box { size 500.00 3.20 0.02 }
+          geometry Cone { bottomRadius 1.64 height 3.05 }
         }
       ]
     }
     Pose {
-      translation 187.50 0.00 0.05
+      translation 110.00 -94.00 0.04
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
+            baseColor 0.55 0.56 0.52
             metalness 0
             roughness 1
           }
-          geometry Box { size 0.18 500.00 0.02 }
+          geometry Box { size 56.00 48.00 0.03 }
         }
       ]
     }
     Pose {
-      translation 0.00 187.50 0.05
+      translation 88.84 -121.52 8.16
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.90 0.90 0.86
+            baseColor 0.10 0.32 0.11
             metalness 0
             roughness 1
           }
-          geometry Box { size 500.00 0.18 0.02 }
+          geometry Cone { bottomRadius 2.75 height 5.13 }
         }
       ]
     }
     Pose {
-      translation 0.00 0.00 0.06
+      translation 89.24 -121.82 9.18
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.58 0.58 0.56
+            baseColor 0.12 0.37 0.09
             metalness 0
             roughness 1
           }
-          geometry Box { size 96.00 96.00 0.02 }
+          geometry Cone { bottomRadius 1.98 height 3.59 }
+        }
+      ]
+    }
+    Pose {
+      translation 98.00 -122.35 8.97
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.16 0.36 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.04 height 5.59 }
+        }
+      ]
+    }
+    Pose {
+      translation 98.40 -122.65 10.09
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.41 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.19 height 3.91 }
+        }
+      ]
+    }
+    Pose {
+      translation 104.25 -121.62 6.37
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.31 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.12 height 4.12 }
+        }
+      ]
+    }
+    Pose {
+      translation 104.65 -121.92 7.19
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.36 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.53 height 2.88 }
+        }
+      ]
+    }
+    Pose {
+      translation 112.00 -122.13 6.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.10 0.37 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.10 height 4.08 }
+        }
+      ]
+    }
+    Pose {
+      translation 112.40 -122.43 7.12
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.42 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.51 height 2.85 }
+        }
+      ]
+    }
+    Pose {
+      translation 120.56 -122.15 8.51
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.36 0.12
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.88 height 5.32 }
+        }
+      ]
+    }
+    Pose {
+      translation 120.96 -122.45 9.57
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.41 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.07 height 3.73 }
+        }
+      ]
+    }
+    Pose {
+      translation 136.25 -122.99 7.53
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.15 0.37 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.53 height 4.77 }
+        }
+      ]
+    }
+    Pose {
+      translation 136.65 -123.29 8.48
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.42 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.82 height 3.34 }
+        }
+      ]
+    }
+    Pose {
+      translation 88.38 -113.19 6.53
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.26 0.12
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.18 height 4.20 }
+        }
+      ]
+    }
+    Pose {
+      translation 88.78 -113.49 7.37
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.57 height 2.94 }
+        }
+      ]
+    }
+    Pose {
+      translation 104.37 -114.03 6.35
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.36 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.12 height 4.11 }
+        }
+      ]
+    }
+    Pose {
+      translation 104.77 -114.33 7.18
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.41 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.52 height 2.87 }
+        }
+      ]
+    }
+    Pose {
+      translation 129.14 -114.03 6.39
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.13 height 4.13 }
+        }
+      ]
+    }
+    Pose {
+      translation 129.54 -114.33 7.22
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.36 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.53 height 2.89 }
+        }
+      ]
+    }
+    Pose {
+      translation 88.57 -105.53 8.67
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.32 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.94 height 5.42 }
+        }
+      ]
+    }
+    Pose {
+      translation 88.97 -105.83 9.75
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.37 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.11 height 3.79 }
+        }
+      ]
+    }
+    Pose {
+      translation 96.86 -103.67 5.83
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.25 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.93 height 3.81 }
+        }
+      ]
+    }
+    Pose {
+      translation 97.26 -103.97 6.59
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.30 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.39 height 2.67 }
+        }
+      ]
+    }
+    Pose {
+      translation 102.63 -105.29 8.21
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.10 0.27 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.77 height 5.16 }
+        }
+      ]
+    }
+    Pose {
+      translation 103.03 -105.59 9.24
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.32 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.00 height 3.61 }
+        }
+      ]
+    }
+    Pose {
+      translation 112.24 -105.32 9.25
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.33 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.14 height 5.75 }
+        }
+      ]
+    }
+    Pose {
+      translation 112.64 -105.62 10.40
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.38 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.26 height 4.02 }
+        }
+      ]
+    }
+    Pose {
+      translation 120.05 -105.05 6.67
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.10 0.28 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.23 height 4.29 }
+        }
+      ]
+    }
+    Pose {
+      translation 120.45 -105.35 7.53
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.33 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.61 height 3.00 }
+        }
+      ]
+    }
+    Pose {
+      translation -78.00 46.00 7.16
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.40 height 4.56 }
+        }
+      ]
+    }
+    Pose {
+      translation -77.60 45.70 8.07
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.39 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.73 height 3.19 }
+        }
+      ]
+    }
+    Pose {
+      translation 78.00 46.00 7.16
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.15 0.32 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.40 height 4.56 }
+        }
+      ]
+    }
+    Pose {
+      translation 78.40 45.70 8.07
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.37 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.73 height 3.19 }
+        }
+      ]
+    }
+    Pose {
+      translation 78.00 -52.00 6.94
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.30 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.33 height 4.44 }
+        }
+      ]
+    }
+    Pose {
+      translation 78.40 -52.30 7.83
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.35 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.67 height 3.11 }
+        }
+      ]
+    }
+    Pose {
+      translation 100.00 46.00 7.16
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.36 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.40 height 4.56 }
+        }
+      ]
+    }
+    Pose {
+      translation 100.40 45.70 8.07
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.41 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.73 height 3.19 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.00 -10.00 2.20
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.25 0.27 0.28
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.18 0.18 4.20 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.00 -10.00 2.20
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.25 0.27 0.28
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.18 0.18 4.20 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.00 -10.00 2.20
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.25 0.27 0.28
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.18 0.18 4.20 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.00 -10.00 2.20
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.25 0.27 0.28
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.18 0.18 4.20 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.00 -10.00 2.20
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.25 0.27 0.28
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.18 0.18 4.20 }
+        }
+      ]
+    }
+    Pose {
+      translation -80.00 -10.00 2.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.22 0.24 0.26
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.16 0.16 4.40 }
+        }
+      ]
+    }
+    Pose {
+      translation 30.00 -80.00 2.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.22 0.24 0.26
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.16 0.16 4.40 }
+        }
+      ]
+    }
+    Pose {
+      translation -40.00 -10.00 2.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.22 0.24 0.26
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.16 0.16 4.40 }
+        }
+      ]
+    }
+    Pose {
+      translation 30.00 -40.00 2.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.22 0.24 0.26
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.16 0.16 4.40 }
+        }
+      ]
+    }
+    Pose {
+      translation 70.00 -10.00 2.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.22 0.24 0.26
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.16 0.16 4.40 }
+        }
+      ]
+    }
+    Pose {
+      translation 30.00 70.00 2.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.22 0.24 0.26
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.16 0.16 4.40 }
+        }
+      ]
+    }
+    Pose {
+      translation 120.00 -10.00 2.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.22 0.24 0.26
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.16 0.16 4.40 }
+        }
+      ]
+    }
+    Pose {
+      translation 30.00 120.00 2.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.22 0.24 0.26
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.16 0.16 4.40 }
+        }
+      ]
+    }
+    Pose {
+      translation 170.00 -10.00 2.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.22 0.24 0.26
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.16 0.16 4.40 }
+        }
+      ]
+    }
+    Pose {
+      translation 30.00 170.00 2.30
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.22 0.24 0.26
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.16 0.16 4.40 }
         }
       ]
     }
   ]
 }
+Solid {
+  name "solids"
+  children [
+    Pose {
+      translation 27.20 -10.20 2.60
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.50 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 1.80 13.20 5.20 }
+        }
+      ]
+    }
+    Pose {
+      translation 27.20 -16.60 3.50
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.47 0.43 0.39
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 2.40 2.40 7.00 }
+        }
+      ]
+    }
+    Pose {
+      translation 27.20 -3.60 3.50
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.47 0.43 0.39
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 2.40 2.40 7.00 }
+        }
+      ]
+    }
+    Pose {
+      translation -206.00 -142.00 2.73
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.46 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.00 -142.00 2.92
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.31 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.84 }
+        }
+      ]
+    }
+    Pose {
+      translation 160.00 -142.00 2.64
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.27 }
+        }
+      ]
+    }
+    Pose {
+      translation 160.00 0.00 2.64
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.33 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.28 }
+        }
+      ]
+    }
+    Pose {
+      translation 88.84 -121.52 3.18
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.35 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.36 }
+        }
+      ]
+    }
+    Pose {
+      translation 98.00 -122.35 3.51
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.02 }
+        }
+      ]
+    }
+    Pose {
+      translation 104.25 -121.62 2.47
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.33 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.93 }
+        }
+      ]
+    }
+    Pose {
+      translation 112.00 -122.13 2.44
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.87 }
+        }
+      ]
+    }
+    Pose {
+      translation 120.56 -122.15 3.32
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.64 }
+        }
+      ]
+    }
+    Pose {
+      translation 136.25 -122.99 2.93
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.35 0.22 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.86 }
+        }
+      ]
+    }
+    Pose {
+      translation 88.38 -113.19 2.53
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.22 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.05 }
+        }
+      ]
+    }
+    Pose {
+      translation 104.37 -114.03 2.46
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.33 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.92 }
+        }
+      ]
+    }
+    Pose {
+      translation 129.14 -114.03 2.47
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.95 }
+        }
+      ]
+    }
+    Pose {
+      translation 88.57 -105.53 3.39
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.22 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.77 }
+        }
+      ]
+    }
+    Pose {
+      translation 96.86 -103.67 2.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.50 }
+        }
+      ]
+    }
+    Pose {
+      translation 102.63 -105.29 3.20
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.35 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.40 }
+        }
+      ]
+    }
+    Pose {
+      translation 112.24 -105.32 3.62
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.35 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.24 }
+        }
+      ]
+    }
+    Pose {
+      translation 120.05 -105.05 2.59
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.31 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.17 }
+        }
+      ]
+    }
+    Pose {
+      translation -78.00 46.00 2.78
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.31 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.56 }
+        }
+      ]
+    }
+    Pose {
+      translation 78.00 46.00 2.78
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.22 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.56 }
+        }
+      ]
+    }
+    Pose {
+      translation 78.00 -52.00 2.70
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.28 0.22 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.39 }
+        }
+      ]
+    }
+    Pose {
+      translation 100.00 46.00 2.78
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.31 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.56 }
+        }
+      ]
+    }
+  ]
+  boundingObject Group {
+    children [
+      Transform {
+        translation 27.20 -10.20 2.60
+        children [
+          Box { size 1.80 13.20 5.20 }
+        ]
+      }
+      Transform {
+        translation 27.20 -16.60 3.50
+        children [
+          Box { size 2.40 2.40 7.00 }
+        ]
+      }
+      Transform {
+        translation 27.20 -3.60 3.50
+        children [
+          Box { size 2.40 2.40 7.00 }
+        ]
+      }
+      Transform {
+        translation -206.00 -142.00 2.73
+        children [
+          Box { size 0.42 0.42 5.46 }
+        ]
+      }
+      Transform {
+        translation 0.00 -142.00 2.92
+        children [
+          Box { size 0.42 0.42 5.84 }
+        ]
+      }
+      Transform {
+        translation 160.00 -142.00 2.64
+        children [
+          Box { size 0.42 0.42 5.27 }
+        ]
+      }
+      Transform {
+        translation 160.00 0.00 2.64
+        children [
+          Box { size 0.42 0.42 5.28 }
+        ]
+      }
+      Transform {
+        translation 88.84 -121.52 3.18
+        children [
+          Box { size 0.42 0.42 6.36 }
+        ]
+      }
+      Transform {
+        translation 98.00 -122.35 3.51
+        children [
+          Box { size 0.42 0.42 7.02 }
+        ]
+      }
+      Transform {
+        translation 104.25 -121.62 2.47
+        children [
+          Box { size 0.42 0.42 4.93 }
+        ]
+      }
+      Transform {
+        translation 112.00 -122.13 2.44
+        children [
+          Box { size 0.42 0.42 4.87 }
+        ]
+      }
+      Transform {
+        translation 120.56 -122.15 3.32
+        children [
+          Box { size 0.42 0.42 6.64 }
+        ]
+      }
+      Transform {
+        translation 136.25 -122.99 2.93
+        children [
+          Box { size 0.42 0.42 5.86 }
+        ]
+      }
+      Transform {
+        translation 88.38 -113.19 2.53
+        children [
+          Box { size 0.42 0.42 5.05 }
+        ]
+      }
+      Transform {
+        translation 104.37 -114.03 2.46
+        children [
+          Box { size 0.42 0.42 4.92 }
+        ]
+      }
+      Transform {
+        translation 129.14 -114.03 2.47
+        children [
+          Box { size 0.42 0.42 4.95 }
+        ]
+      }
+      Transform {
+        translation 88.57 -105.53 3.39
+        children [
+          Box { size 0.42 0.42 6.77 }
+        ]
+      }
+      Transform {
+        translation 96.86 -103.67 2.25
+        children [
+          Box { size 0.42 0.42 4.50 }
+        ]
+      }
+      Transform {
+        translation 102.63 -105.29 3.20
+        children [
+          Box { size 0.42 0.42 6.40 }
+        ]
+      }
+      Transform {
+        translation 112.24 -105.32 3.62
+        children [
+          Box { size 0.42 0.42 7.24 }
+        ]
+      }
+      Transform {
+        translation 120.05 -105.05 2.59
+        children [
+          Box { size 0.42 0.42 5.17 }
+        ]
+      }
+      Transform {
+        translation -78.00 46.00 2.78
+        children [
+          Box { size 0.42 0.42 5.56 }
+        ]
+      }
+      Transform {
+        translation 78.00 46.00 2.78
+        children [
+          Box { size 0.42 0.42 5.56 }
+        ]
+      }
+      Transform {
+        translation 78.00 -52.00 2.70
+        children [
+          Box { size 0.42 0.42 5.39 }
+        ]
+      }
+      Transform {
+        translation 100.00 46.00 2.78
+        children [
+          Box { size 0.42 0.42 5.56 }
+        ]
+      }
+    ]
+  }
+}
 SimpleBuilding {
-  translation -233.40 -218.85 0
+  translation -206.00 -225.25 0.00
   name "b001"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    8.02 23.03
-    8.02 -23.03
-    -8.02 -23.03
-    -8.02 23.03
-  ]
-  wallType "old building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.33
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -207.16 -218.55 0
-  name "b002"
-  floorHeight 3
+  floorHeight 3.00
   floorNumber 9
   corners [
-    11.13 23.04
-    11.13 -23.04
-    -11.13 -23.04
-    -11.13 23.04
-  ]
-  wallType "windowed building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -230.31 -155.72 0
-  name "b003"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    11.17 22.47
-    11.17 -22.47
-    -11.17 -22.47
-    -11.17 22.47
-  ]
-  wallType "old brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -205.70 -158.46 0
-  name "b004"
-  floorHeight 3
-  floorNumber 9
-  corners [
-    8.89 20.29
-    8.89 -20.29
-    -8.89 -20.29
-    -8.89 20.29
+    13.00 6.25
+    13.00 -6.25
+    -13.00 -6.25
+    -13.00 6.25
   ]
   wallType "office building"
   roofType "bitumen"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -231.37 -106.95 0
-  name "b005"
-  floorHeight 3
-  floorNumber 9
+  translation -206.00 -182.75 0.00
+  name "b002"
+  floorHeight 3.00
+  floorNumber 6
   corners [
-    10.48 9.82
-    10.48 -9.82
-    -10.48 -9.82
-    -10.48 9.82
+    13.00 6.25
+    13.00 -6.25
+    -13.00 -6.25
+    -13.00 6.25
   ]
-  wallType "old office building"
-  roofType "bitumen"
+  wallType "office building"
+  roofType "sheet metal"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -205.64 -107.65 0
-  name "b006"
-  floorHeight 3
-  floorNumber 4
+  translation -225.25 -204.00 0.00
+  name "b003"
+  floorHeight 3.00
+  floorNumber 5
   corners [
-    10.06 9.22
-    10.06 -9.22
-    -10.06 -9.22
-    -10.06 9.22
+    6.25 12.00
+    6.25 -12.00
+    -6.25 -12.00
+    -6.25 12.00
   ]
-  wallType "old brick building"
+  wallType "concrete building"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -232.13 -80.61 0
-  name "b007"
-  floorHeight 3
-  floorNumber 10
+  translation -186.75 -204.00 0.00
+  name "b004"
+  floorHeight 3.00
+  floorNumber 6
   corners [
-    9.66 9.76
-    9.66 -9.76
-    -9.66 -9.76
-    -9.66 9.76
+    6.25 12.00
+    6.25 -12.00
+    -6.25 -12.00
+    -6.25 12.00
   ]
-  wallType "residential building"
-  roofType "bitumen"
+  wallType "blue glass building"
+  roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -207.42 -81.42 0
-  name "b008"
-  floorHeight 3
-  floorNumber 23
+  translation -206.00 -160.90 0.00
+  name "b005"
+  floorHeight 3.00
+  floorNumber 7
   corners [
-    9.35 10.43
-    9.35 -10.43
-    -9.35 -10.43
-    -9.35 10.43
+    12.30 6.60
+    12.30 -6.60
+    -12.30 -6.60
+    -12.30 6.60
   ]
   wallType "highrise"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -229.17 -31.12 0
-  name "b009"
-  floorHeight 3
-  floorNumber 8
-  corners [
-    9.76 23.11
-    9.76 -23.11
-    -9.76 -23.11
-    -9.76 23.11
-  ]
-  wallType "windowed building"
   roofType "bitumen"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -205.90 -32.38 0
-  name "b010"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    9.00 22.00
-    9.00 -22.00
-    -9.00 -22.00
-    -9.00 22.00
-  ]
-  wallType "old office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -231.07 28.67 0
-  name "b011"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    9.56 20.51
-    9.56 -20.51
-    -9.56 -20.51
-    -9.56 20.51
-  ]
-  wallType "orange building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -206.06 31.08 0
-  name "b012"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    10.35 19.92
-    10.35 -19.92
-    -10.35 -19.92
-    -10.35 19.92
-  ]
-  wallType "office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -218.59 79.80 0
-  name "b013"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    21.26 9.02
-    21.26 -9.02
-    -21.26 -9.02
-    -21.26 9.02
-  ]
-  wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -218.46 106.36 0
-  name "b014"
-  floorHeight 3
-  floorNumber 8
-  corners [
-    21.61 10.06
-    21.61 -10.06
-    -21.61 -10.06
-    -21.61 10.06
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -218.12 144.06 0
-  name "b015"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    22.31 9.82
-    22.31 -9.82
-    -22.31 -9.82
-    -22.31 9.82
-  ]
-  wallType "brick building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -216.44 169.46 0
-  name "b016"
-  floorHeight 3
-  floorNumber 8
-  corners [
-    19.56 9.89
-    19.56 -9.89
-    -19.56 -9.89
-    -19.56 9.89
-  ]
-  wallType "old office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -230.96 206.29 0
-  name "b017"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    9.97 10.54
-    9.97 -10.54
-    -9.97 -10.54
-    -9.97 10.54
-  ]
-  wallType "old office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -206.24 206.17 0
-  name "b018"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    10.66 10.52
-    10.66 -10.52
-    -10.66 -10.52
-    -10.66 10.52
-  ]
-  wallType "office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -231.54 232.20 0
-  name "b019"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    10.33 9.12
-    10.33 -9.12
-    -10.33 -9.12
-    -10.33 9.12
-  ]
-  wallType "office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -205.07 231.33 0
-  name "b020"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    9.38 9.23
-    9.38 -9.23
-    -9.38 -9.23
-    -9.38 9.23
-  ]
-  wallType "old office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -155.78 -232.46 0
-  name "b021"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    21.29 8.11
-    21.29 -8.11
-    -21.29 -8.11
-    -21.29 8.11
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -156.61 -207.62 0
-  name "b022"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    22.68 11.53
-    22.68 -11.53
-    -22.68 -11.53
-    -22.68 11.53
-  ]
-  wallType "classic building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -154.24 -167.45 0
-  name "b023"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    21.11 9.74
-    21.11 -9.74
-    -21.11 -9.74
-    -21.11 9.74
-  ]
-  wallType "classic building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -157.28 -143.77 0
-  name "b024"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    22.18 9.21
-    22.18 -9.21
-    -22.18 -9.21
-    -22.18 9.21
-  ]
-  wallType "classic building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -168.33 -93.27 0
-  name "b025"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    11.15 22.22
-    11.15 -22.22
-    -11.15 -22.22
-    -11.15 22.22
-  ]
-  wallType "old building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -143.03 -94.24 0
-  name "b026"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    9.44 22.17
-    9.44 -22.17
-    -9.44 -22.17
-    -9.44 22.17
-  ]
-  wallType "office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -170.06 -29.21 0
-  name "b027"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    9.38 20.04
-    9.38 -20.04
-    -9.38 -20.04
-    -9.38 20.04
-  ]
-  wallType "old office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -145.35 -30.60 0
-  name "b028"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    11.67 20.03
-    11.67 -20.03
-    -11.67 -20.03
-    -11.67 20.03
-  ]
-  wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.71
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -168.42 31.03 0
-  name "b029"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    10.84 19.78
-    10.84 -19.78
-    -10.84 -19.78
-    -10.84 19.78
-  ]
-  wallType "office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -143.22 31.34 0
-  name "b030"
-  floorHeight 3
+  translation -206.00 -123.10 0.00
+  name "b006"
+  floorHeight 3.00
   floorNumber 6
   corners [
-    9.75 22.73
-    9.75 -22.73
-    -9.75 -22.73
-    -9.75 22.73
+    12.30 6.60
+    12.30 -6.60
+    -12.30 -6.60
+    -12.30 6.60
   ]
-  wallType "old brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -167.14 93.75 0
-  name "b031"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    10.99 23.24
-    10.99 -23.24
-    -10.99 -23.24
-    -10.99 23.24
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -142.50 94.88 0
-  name "b032"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    7.96 22.09
-    7.96 -22.09
-    -7.96 -22.09
-    -7.96 22.09
-  ]
-  wallType "residential building"
+  wallType "transparent highrise"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -169.15 155.57 0
-  name "b033"
-  floorHeight 3
-  floorNumber 4
+  translation -224.90 -142.00 0.00
+  name "b007"
+  floorHeight 3.00
+  floorNumber 7
   corners [
-    9.43 21.43
-    9.43 -21.43
-    -9.43 -21.43
-    -9.43 21.43
+    6.60 9.84
+    6.60 -9.84
+    -6.60 -9.84
+    -6.60 9.84
   ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.28
+  wallType "transparent highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -143.40 158.08 0
-  name "b034"
-  floorHeight 3
+  translation -187.10 -142.00 0.00
+  name "b008"
+  floorHeight 3.00
   floorNumber 6
   corners [
-    10.19 19.96
-    10.19 -19.96
-    -10.19 -19.96
-    -10.19 19.96
-  ]
-  wallType "classic building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -168.75 206.32 0
-  name "b035"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    10.74 9.73
-    10.74 -9.73
-    -10.74 -9.73
-    -10.74 9.73
-  ]
-  wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.77
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -143.80 206.27 0
-  name "b036"
-  floorHeight 3
-  floorNumber 8
-  corners [
-    9.76 10.53
-    9.76 -10.53
-    -9.76 -10.53
-    -9.76 10.53
-  ]
-  wallType "residential building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -168.61 231.10 0
-  name "b037"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    10.40 10.48
-    10.40 -10.48
-    -10.40 -10.48
-    -10.40 10.48
-  ]
-  wallType "old building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.69
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -143.78 231.33 0
-  name "b038"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    10.39 10.65
-    10.39 -10.65
-    -10.39 -10.65
-    -10.39 10.65
-  ]
-  wallType "concrete building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.94
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -108.68 -216.26 0
-  name "b039"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    8.26 20.76
-    8.26 -20.76
-    -8.26 -20.76
-    -8.26 20.76
-  ]
-  wallType "old building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -82.71 -220.13 0
-  name "b040"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    12.21 20.12
-    12.21 -20.12
-    -12.21 -20.12
-    -12.21 20.12
-  ]
-  wallType "old office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -104.45 -156.06 0
-  name "b041"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    12.34 22.97
-    12.34 -22.97
-    -12.34 -22.97
-    -12.34 22.97
-  ]
-  wallType "office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -78.56 -157.98 0
-  name "b042"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    7.92 20.17
-    7.92 -20.17
-    -7.92 -20.17
-    -7.92 20.17
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -93.77 -105.48 0
-  name "b043"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    22.22 10.71
-    22.22 -10.71
-    -22.22 -10.71
-    -22.22 10.71
-  ]
-  wallType "orange building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -92.66 -80.93 0
-  name "b044"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    21.43 10.30
-    21.43 -10.30
-    -21.43 -10.30
-    -21.43 10.30
-  ]
-  wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -91.58 -44.19 0
-  name "b045"
-  floorHeight 3
-  floorNumber 8
-  corners [
-    20.65 10.16
-    20.65 -10.16
-    -20.65 -10.16
-    -20.65 10.16
-  ]
-  wallType "residential building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -93.36 -18.85 0
-  name "b046"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    21.00 9.75
-    21.00 -9.75
-    -21.00 -9.75
-    -21.00 9.75
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -106.25 19.52 0
-  name "b047"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    9.78 9.83
-    9.78 -9.83
-    -9.78 -9.83
-    -9.78 9.83
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -81.20 18.37 0
-  name "b048"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    10.69 10.24
-    10.69 -10.24
-    -10.69 -10.24
-    -10.69 10.24
-  ]
-  wallType "old brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.38
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -105.98 43.49 0
-  name "b049"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.22 10.20
-    9.22 -10.20
-    -9.22 -10.20
-    -9.22 10.20
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -79.97 43.74 0
-  name "b050"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    9.23 10.47
-    9.23 -10.47
-    -9.23 -10.47
-    -9.23 10.47
-  ]
-  wallType "old brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -105.65 93.79 0
-  name "b051"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    10.54 23.19
-    10.54 -23.19
-    -10.54 -23.19
-    -10.54 23.19
-  ]
-  wallType "classic building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -80.75 93.56 0
-  name "b052"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.14 22.89
-    9.14 -22.89
-    -9.14 -22.89
-    -9.14 22.89
-  ]
-  wallType "old brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.32
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -106.55 143.63 0
-  name "b053"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    10.19 10.50
-    10.19 -10.50
-    -10.19 -10.50
-    -10.19 10.50
-  ]
-  wallType "old building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -82.04 143.66 0
-  name "b054"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.75 9.93
-    9.75 -9.93
-    -9.75 -9.93
-    -9.75 9.93
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.08
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -107.13 167.83 0
-  name "b055"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    9.10 9.06
-    9.10 -9.06
-    -9.10 -9.06
-    -9.10 9.06
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -80.76 169.04 0
-  name "b056"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    10.05 9.27
-    10.05 -9.27
-    -10.05 -9.27
-    -10.05 9.27
-  ]
-  wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -104.98 218.77 0
-  name "b057"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    10.89 20.18
-    10.89 -20.18
-    -10.89 -20.18
-    -10.89 20.18
-  ]
-  wallType "old brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.98
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -80.33 216.97 0
-  name "b058"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    9.17 20.94
-    9.17 -20.94
-    -9.17 -20.94
-    -9.17 20.94
-  ]
-  wallType "windowed building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -44.86 -216.29 0
-  name "b059"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    9.35 19.93
-    9.35 -19.93
-    -9.35 -19.93
-    -9.35 19.93
-  ]
-  wallType "old office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -19.97 -217.98 0
-  name "b060"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    11.06 21.45
-    11.06 -21.45
-    -11.06 -21.45
-    -11.06 21.45
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -43.21 -154.91 0
-  name "b061"
-  floorHeight 3
-  floorNumber 16
-  corners [
-    9.79 20.66
-    9.79 -20.66
-    -9.79 -20.66
-    -9.79 20.66
+    6.60 9.84
+    6.60 -9.84
+    -6.60 -9.84
+    -6.60 9.84
   ]
   wallType "glass highrise"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -17.77 -157.64 0
-  name "b062"
-  floorHeight 3
-  floorNumber 8
-  corners [
-    9.17 19.63
-    9.17 -19.63
-    -9.17 -19.63
-    -9.17 19.63
-  ]
-  wallType "residential building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -31.28 -107.00 0
-  name "b063"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    22.86 9.87
-    22.86 -9.87
-    -22.86 -9.87
-    -22.86 9.87
-  ]
-  wallType "residential building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -29.29 -82.35 0
-  name "b064"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    20.33 9.52
-    20.33 -9.52
-    -20.33 -9.52
-    -20.33 9.52
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -42.63 94.20 0
-  name "b065"
-  floorHeight 3
-  floorNumber 8
-  corners [
-    11.16 22.79
-    11.16 -22.79
-    -11.16 -22.79
-    -11.16 22.79
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -17.65 95.28 0
-  name "b066"
-  floorHeight 3
+  translation -194.53 -81.89 0.00
+  name "b009"
+  floorHeight 3.00
   floorNumber 9
   corners [
-    8.73 21.61
-    8.73 -21.61
-    -8.73 -21.61
-    -8.73 21.61
+    8.93 11.09
+    8.93 -11.09
+    -8.93 -11.09
+    -8.93 11.09
   ]
-  wallType "classic building"
-  roofType "gravel"
+  wallType "transparent highrise"
+  roofType "sheet metal"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -43.21 144.73 0
-  name "b067"
-  floorHeight 3
+  translation -196.32 -43.79 0.00
+  name "b010"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    6.06 7.14
+    6.06 -7.14
+    -6.06 -7.14
+    -6.06 7.14
+  ]
+  wallType "blue glass building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -211.97 6.89 0.00
+  name "b011"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    10.73 9.22
+    10.73 -9.22
+    -10.73 -9.22
+    -10.73 9.22
+  ]
+  wallType "classic building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -206.00 40.53 0.00
+  name "b012"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    13.44 6.03
+    13.44 -6.03
+    -13.44 -6.03
+    -13.44 6.03
+  ]
+  wallType "concrete building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -206.00 75.47 0.00
+  name "b013"
+  floorHeight 3.00
+  floorNumber 7
+  corners [
+    13.44 6.03
+    13.44 -6.03
+    -13.44 -6.03
+    -13.44 6.03
+  ]
+  wallType "glass highrise"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -225.47 58.00 0.00
+  name "b014"
+  floorHeight 3.00
   floorNumber 8
   corners [
-    10.14 9.53
-    10.14 -9.53
-    -10.14 -9.53
-    -10.14 9.53
+    6.03 9.15
+    6.03 -9.15
+    -6.03 -9.15
+    -6.03 9.15
+  ]
+  wallType "highrise"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -186.53 58.00 0.00
+  name "b015"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    6.03 9.15
+    6.03 -9.15
+    -6.03 -9.15
+    -6.03 9.15
+  ]
+  wallType "blue glass building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -206.00 96.38 0.00
+  name "b016"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    13.74 5.88
+    13.74 -5.88
+    -13.74 -5.88
+    -13.74 5.88
+  ]
+  wallType "transparent highrise"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -206.00 131.62 0.00
+  name "b017"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    13.74 5.88
+    13.74 -5.88
+    -13.74 -5.88
+    -13.74 5.88
+  ]
+  wallType "glass highrise"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -225.62 114.00 0.00
+  name "b018"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    5.88 9.39
+    5.88 -9.39
+    -5.88 -9.39
+    -5.88 9.39
   ]
   wallType "office building"
   roofType "bitumen"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -18.39 143.62 0
-  name "b068"
-  floorHeight 3
-  floorNumber 6
+  translation -186.38 114.00 0.00
+  name "b019"
+  floorHeight 3.00
+  floorNumber 7
   corners [
-    9.12 9.61
-    9.12 -9.61
-    -9.12 -9.61
-    -9.12 9.61
+    5.88 9.39
+    5.88 -9.39
+    -5.88 -9.39
+    -5.88 9.39
   ]
-  wallType "brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -43.68 169.58 0
-  name "b069"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    10.55 9.87
-    10.55 -9.87
-    -10.55 -9.87
-    -10.55 9.87
-  ]
-  wallType "old building"
+  wallType "office building"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -18.31 169.08 0
-  name "b070"
-  floorHeight 3
+  translation -212.46 159.59 0.00
+  name "b020"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    6.11 6.00
+    6.11 -6.00
+    -6.11 -6.00
+    -6.11 6.00
+  ]
+  wallType "office building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -203.64 223.28 0.00
+  name "b021"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    8.26 8.84
+    8.26 -8.84
+    -8.26 -8.84
+    -8.26 8.84
+  ]
+  wallType "glass highrise"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -149.45 -214.51 0.00
+  name "b022"
+  floorHeight 3.00
   floorNumber 8
   corners [
-    10.16 9.75
-    10.16 -9.75
-    -10.16 -9.75
-    -10.16 9.75
+    9.86 7.16
+    9.86 -7.16
+    -9.86 -7.16
+    -9.86 7.16
+  ]
+  wallType "transparent highrise"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -145.05 -151.50 0.00
+  name "b023"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    8.96 5.13
+    8.96 -5.13
+    -8.96 -5.13
+    -8.96 5.13
+  ]
+  wallType "office building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -140.84 -89.16 0.00
+  name "b024"
+  floorHeight 3.00
+  floorNumber 7
+  corners [
+    13.91 7.06
+    13.91 -7.06
+    -13.91 -7.06
+    -13.91 7.06
+  ]
+  wallType "blue glass building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -139.36 -44.16 0.00
+  name "b025"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    7.45 9.00
+    7.45 -9.00
+    -7.45 -9.00
+    -7.45 9.00
+  ]
+  wallType "office building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -147.00 -19.39 0.00
+  name "b026"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    12.28 6.11
+    12.28 -6.11
+    -12.28 -6.11
+    -12.28 6.11
+  ]
+  wallType "glass highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -147.00 19.39 0.00
+  name "b027"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    12.28 6.11
+    12.28 -6.11
+    -12.28 -6.11
+    -12.28 6.11
+  ]
+  wallType "office building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -165.39 0.00 0.00
+  name "b028"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    6.11 10.62
+    6.11 -10.62
+    -6.11 -10.62
+    -6.11 10.62
+  ]
+  wallType "transparent highrise"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -128.61 0.00 0.00
+  name "b029"
+  floorHeight 3.00
+  floorNumber 7
+  corners [
+    6.11 10.62
+    6.11 -10.62
+    -6.11 -10.62
+    -6.11 10.62
+  ]
+  wallType "glass highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -147.00 40.71 0.00
+  name "b030"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    12.08 6.21
+    12.08 -6.21
+    -12.08 -6.21
+    -12.08 6.21
+  ]
+  wallType "highrise"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -147.00 75.29 0.00
+  name "b031"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    12.08 6.21
+    12.08 -6.21
+    -12.08 -6.21
+    -12.08 6.21
+  ]
+  wallType "office building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -165.29 58.00 0.00
+  name "b032"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    6.21 8.86
+    6.21 -8.86
+    -6.21 -8.86
+    -6.21 8.86
+  ]
+  wallType "highrise"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -128.71 58.00 0.00
+  name "b033"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    6.21 8.86
+    6.21 -8.86
+    -6.21 -8.86
+    -6.21 8.86
+  ]
+  wallType "glass highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -143.57 118.61 0.00
+  name "b034"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    13.89 10.01
+    13.89 -10.01
+    -13.89 -10.01
+    -13.89 10.01
+  ]
+  wallType "office building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -147.20 177.86 0.00
+  name "b035"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    13.43 8.58
+    13.43 -8.58
+    -13.43 -8.58
+    -13.43 8.58
+  ]
+  wallType "glass highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -143.46 212.14 0.00
+  name "b036"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    13.69 6.84
+    13.69 -6.84
+    -13.69 -6.84
+    -13.69 6.84
   ]
   wallType "windowed building"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -31.39 205.97 0
-  name "b071"
-  floorHeight 3
-  floorNumber 6
+  translation -80.72 -204.60 0.00
+  name "b037"
+  floorHeight 3.00
+  floorNumber 5
   corners [
-    22.68 10.42
-    22.68 -10.42
-    -22.68 -10.42
-    -22.68 10.42
+    9.82 10.16
+    9.82 -10.16
+    -9.82 -10.16
+    -9.82 10.16
   ]
   wallType "concrete building"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -32.23 230.78 0
-  name "b072"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    21.97 10.37
-    21.97 -10.37
-    -21.97 -10.37
-    -21.97 10.37
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 32.60 -232.93 0
-  name "b073"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    21.14 8.62
-    21.14 -8.62
-    -21.14 -8.62
-    -21.14 8.62
-  ]
-  wallType "office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 28.95 -206.92 0
-  name "b074"
-  floorHeight 3
+  translation -92.83 -145.58 0.00
+  name "b038"
+  floorHeight 3.00
   floorNumber 7
   corners [
-    20.38 10.62
-    20.38 -10.62
-    -20.38 -10.62
-    -20.38 10.62
+    11.13 7.20
+    11.13 -7.20
+    -11.13 -7.20
+    -11.13 7.20
   ]
-  wallType "concrete building"
-  roofType "bitumen"
+  wallType "transparent highrise"
+  roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 16.45 -158.46 0
-  name "b075"
-  floorHeight 3
-  floorNumber 23
+  translation -80.64 -86.36 0.00
+  name "b039"
+  floorHeight 3.00
+  floorNumber 9
   corners [
-    8.01 20.74
-    8.01 -20.74
-    -8.01 -20.74
-    -8.01 20.74
+    7.19 8.24
+    7.19 -8.24
+    -7.19 -8.24
+    -7.19 8.24
+  ]
+  wallType "transparent highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -84.29 -43.67 0.00
+  name "b040"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    11.24 9.00
+    11.24 -9.00
+    -11.24 -9.00
+    -11.24 9.00
+  ]
+  wallType "transparent highrise"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -98.01 0.07 0.00
+  name "b041"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    11.37 11.75
+    11.37 -11.75
+    -11.37 -11.75
+    -11.37 11.75
+  ]
+  wallType "transparent highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -93.80 49.29 0.00
+  name "b042"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    11.62 8.42
+    11.62 -8.42
+    -11.62 -8.42
+    -11.62 8.42
+  ]
+  wallType "office building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -90.00 96.74 0.00
+  name "b043"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    11.01 6.24
+    11.01 -6.24
+    -11.01 -6.24
+    -11.01 6.24
+  ]
+  wallType "classic building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -90.00 131.26 0.00
+  name "b044"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    11.01 6.24
+    11.01 -6.24
+    -11.01 -6.24
+    -11.01 6.24
+  ]
+  wallType "glass highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -107.26 114.00 0.00
+  name "b045"
+  floorHeight 3.00
+  floorNumber 7
+  corners [
+    6.24 8.81
+    6.24 -8.81
+    -6.24 -8.81
+    -6.24 8.81
+  ]
+  wallType "highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -72.74 114.00 0.00
+  name "b046"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    6.24 8.81
+    6.24 -8.81
+    -6.24 -8.81
+    -6.24 8.81
+  ]
+  wallType "classic building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -92.76 171.08 0.00
+  name "b047"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    13.53 10.23
+    13.53 -10.23
+    -13.53 -10.23
+    -13.53 10.23
   ]
   wallType "blue glass building"
   roofType "bitumen"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 42.35 -155.87 0
-  name "b076"
-  floorHeight 3
+  translation -92.27 216.68 0.00
+  name "b048"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    13.27 9.02
+    13.27 -9.02
+    -13.27 -9.02
+    -13.27 9.02
+  ]
+  wallType "blue glass building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -45.68 -215.05 0.00
+  name "b049"
+  floorHeight 3.00
   floorNumber 8
   corners [
-    10.70 20.46
-    10.70 -20.46
-    -10.70 -20.46
-    -10.70 20.46
+    11.00 11.23
+    11.00 -11.23
+    -11.00 -11.23
+    -11.00 11.23
   ]
-  wallType "windowed building"
+  wallType "glass highrise"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 20.85 -93.77 0
-  name "b077"
-  floorHeight 3
-  floorNumber 8
+  translation -45.91 -144.36 0.00
+  name "b050"
+  floorHeight 3.00
+  floorNumber 7
   corners [
-    10.61 23.16
-    10.61 -23.16
-    -10.61 -23.16
-    -10.61 23.16
+    9.71 11.87
+    9.71 -11.87
+    -9.71 -11.87
+    -9.71 11.87
   ]
-  wallType "old office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 46.11 -93.64 0
-  name "b078"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    8.02 20.48
-    8.02 -20.48
-    -8.02 -20.48
-    -8.02 20.48
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 17.73 91.33 0
-  name "b079"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    8.06 19.59
-    8.06 -19.59
-    -8.06 -19.59
-    -8.06 19.59
-  ]
-  wallType "old brick building"
+  wallType "glass highrise"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 41.71 94.80 0
-  name "b080"
-  floorHeight 3
+  translation -45.71 -79.91 0.00
+  name "b051"
+  floorHeight 3.00
+  floorNumber 7
+  corners [
+    11.00 8.95
+    11.00 -8.95
+    -11.00 -8.95
+    -11.00 8.95
+  ]
+  wallType "office building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -46.50 -43.65 0.00
+  name "b052"
+  floorHeight 3.00
   floorNumber 9
   corners [
-    11.77 22.17
-    11.77 -22.17
-    -11.77 -22.17
-    -11.77 22.17
+    10.19 9.00
+    10.19 -9.00
+    -10.19 -9.00
+    -10.19 9.00
   ]
-  wallType "office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 17.99 144.21 0
-  name "b081"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.87 9.25
-    9.87 -9.25
-    -9.87 -9.25
-    -9.87 9.25
-  ]
-  wallType "orange building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 43.05 143.88 0
-  name "b082"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    9.20 10.28
-    9.20 -10.28
-    -9.20 -10.28
-    -9.20 10.28
-  ]
-  wallType "office building"
+  wallType "highrise"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 18.45 168.23 0
-  name "b083"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    9.06 9.12
-    9.06 -9.12
-    -9.06 -9.12
-    -9.06 9.12
-  ]
-  wallType "residential building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 43.45 167.73 0
-  name "b084"
-  floorHeight 3
+  translation -46.34 54.37 0.00
+  name "b053"
+  floorHeight 3.00
   floorNumber 5
   corners [
-    10.11 9.05
-    10.11 -9.05
-    -10.11 -9.05
-    -10.11 9.05
-  ]
-  wallType "old brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.82
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 19.14 206.86 0
-  name "b085"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    10.31 9.35
-    10.31 -9.35
-    -10.31 -9.35
-    -10.31 9.35
+    10.93 10.01
+    10.93 -10.01
+    -10.93 -10.01
+    -10.93 10.01
   ]
   wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 44.73 205.68 0
-  name "b086"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    9.74 10.12
-    9.74 -10.12
-    -9.74 -10.12
-    -9.74 10.12
-  ]
-  wallType "office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 19.41 231.07 0
-  name "b087"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    9.40 9.15
-    9.40 -9.15
-    -9.40 -9.15
-    -9.40 9.15
-  ]
-  wallType "old office building"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 44.50 230.42 0
-  name "b088"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    9.95 9.46
-    9.95 -9.46
-    -9.95 -9.46
-    -9.95 9.46
-  ]
-  wallType "orange building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 80.76 -231.12 0
-  name "b089"
-  floorHeight 3
+  translation -46.18 106.79 0.00
+  name "b054"
+  floorHeight 3.00
   floorNumber 4
   corners [
-    9.77 10.57
-    9.77 -10.57
-    -9.77 -10.57
-    -9.77 10.57
+    11.00 10.36
+    11.00 -10.36
+    -11.00 -10.36
+    -11.00 10.36
   ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.77
+  wallType "classic building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 106.42 -231.61 0
-  name "b090"
-  floorHeight 3
+  translation -45.09 175.78 0.00
+  name "b055"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    6.09 8.01
+    6.09 -8.01
+    -6.09 -8.01
+    -6.09 8.01
+  ]
+  wallType "windowed building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -49.15 220.52 0.00
+  name "b056"
+  floorHeight 3.00
   floorNumber 8
   corners [
-    9.80 10.22
-    9.80 -10.22
-    -9.80 -10.22
-    -9.80 10.22
+    6.84 10.14
+    6.84 -10.14
+    -6.84 -10.14
+    -6.84 10.14
   ]
-  wallType "concrete building"
-  roofType "gravel"
+  wallType "transparent highrise"
+  roofType "sheet metal"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 81.13 -206.54 0
-  name "b091"
-  floorHeight 3
-  floorNumber 12
+  translation 2.45 -217.03 0.00
+  name "b057"
+  floorHeight 3.00
+  floorNumber 8
   corners [
-    10.44 9.93
-    10.44 -9.93
-    -10.44 -9.93
-    -10.44 9.93
+    8.72 5.41
+    8.72 -5.41
+    -8.72 -5.41
+    -8.72 5.41
+  ]
+  wallType "blue glass building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 0.00 -161.31 0.00
+  name "b058"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    13.12 6.19
+    13.12 -6.19
+    -13.12 -6.19
+    -13.12 6.19
+  ]
+  wallType "glass highrise"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 0.00 -122.69 0.00
+  name "b059"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    13.12 6.19
+    13.12 -6.19
+    -13.12 -6.19
+    -13.12 6.19
+  ]
+  wallType "glass highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation -19.31 -142.00 0.00
+  name "b060"
+  floorHeight 3.00
+  floorNumber 9
+  corners [
+    6.19 10.50
+    6.19 -10.50
+    -6.19 -10.50
+    -6.19 10.50
+  ]
+  wallType "office building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 19.31 -142.00 0.00
+  name "b061"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    6.19 10.50
+    6.19 -10.50
+    -6.19 -10.50
+    -6.19 10.50
+  ]
+  wallType "highrise"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 9.73 -82.10 0.00
+  name "b062"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    6.40 8.95
+    6.40 -8.95
+    -6.40 -8.95
+    -6.40 8.95
   ]
   wallType "windowed building"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 105.64 -206.70 0
-  name "b092"
-  floorHeight 3
-  floorNumber 6
+  translation -6.48 -44.45 0.00
+  name "b063"
+  floorHeight 3.00
+  floorNumber 5
   corners [
-    9.60 9.75
-    9.60 -9.75
-    -9.60 -9.75
-    -9.60 9.75
+    7.49 8.53
+    7.49 -8.53
+    -7.49 -8.53
+    -7.49 8.53
   ]
-  wallType "concrete building"
+  wallType "office building"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 90.26 -166.12 0
-  name "b093"
-  floorHeight 3
-  floorNumber 11
+  translation -4.54 51.76 0.00
+  name "b064"
+  floorHeight 3.00
+  floorNumber 3
   corners [
-    19.59 10.95
-    19.59 -10.95
-    -19.59 -10.95
-    -19.59 10.95
+    6.75 6.51
+    6.75 -6.51
+    -6.75 -6.51
+    -6.75 6.51
   ]
-  wallType "classic building"
+  wallType "concrete building"
   roofType "bitumen"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 92.98 -141.98 0
-  name "b094"
-  floorHeight 3
-  floorNumber 12
+  translation 6.31 119.09 0.00
+  name "b065"
+  floorHeight 3.00
+  floorNumber 3
   corners [
-    21.55 7.90
-    21.55 -7.90
-    -21.55 -7.90
-    -21.55 7.90
+    13.21 11.09
+    13.21 -11.09
+    -13.21 -11.09
+    -13.21 11.09
+  ]
+  wallType "office building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 2.08 175.08 0.00
+  name "b066"
+  floorHeight 3.00
+  floorNumber 4
+  corners [
+    9.86 7.71
+    9.86 -7.71
+    -9.86 -7.71
+    -9.86 7.71
+  ]
+  wallType "windowed building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 1.78 216.85 0.00
+  name "b067"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    7.17 7.80
+    7.17 -7.80
+    -7.17 -7.80
+    -7.17 7.80
+  ]
+  wallType "office building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 50.03 -192.47 0.00
+  name "b068"
+  floorHeight 3.00
+  floorNumber 7
+  corners [
+    9.09 7.99
+    9.09 -7.99
+    -9.09 -7.99
+    -9.09 7.99
+  ]
+  wallType "office building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 56.57 -139.00 0.00
+  name "b069"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    8.09 5.94
+    8.09 -5.94
+    -8.09 -5.94
+    -8.09 5.94
+  ]
+  wallType "office building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 57.39 -90.09 0.00
+  name "b070"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    11.28 7.08
+    11.28 -7.08
+    -11.28 -7.08
+    -11.28 7.08
+  ]
+  wallType "transparent highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 57.68 -43.64 0.00
+  name "b071"
+  floorHeight 3.00
+  floorNumber 3
+  corners [
+    13.80 8.43
+    13.80 -8.43
+    -13.80 -8.43
+    -13.80 8.43
   ]
   wallType "old office building"
   roofType "bitumen"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 80.67 -95.64 0
-  name "b095"
-  floorHeight 3
-  floorNumber 7
+  translation 52.26 48.20 0.00
+  name "b072"
+  floorHeight 3.00
+  floorNumber 2
   corners [
-    9.17 19.90
-    9.17 -19.90
-    -9.17 -19.90
-    -9.17 19.90
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 105.24 -93.66 0
-  name "b096"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.95 23.05
-    9.95 -23.05
-    -9.95 -23.05
-    -9.95 23.05
+    12.96 8.21
+    12.96 -8.21
+    -12.96 -8.21
+    -12.96 8.21
   ]
   wallType "old brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.93
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 93.50 -43.72 0
-  name "b097"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    21.48 9.69
-    21.48 -9.69
-    -21.48 -9.69
-    -21.48 9.69
-  ]
-  wallType "old building"
-  roofType "tiled"
+  roofType "slate"
   roofShape "hipped roof"
   roofHeight 2.49
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 93.92 -19.07 0
-  name "b098"
-  floorHeight 3
-  floorNumber 10
+  translation 47.87 113.73 0.00
+  name "b073"
+  floorHeight 3.00
+  floorNumber 2
   corners [
-    22.50 9.49
-    22.50 -9.49
-    -22.50 -9.49
-    -22.50 9.49
-  ]
-  wallType "windowed building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 93.80 16.80 0
-  name "b099"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    22.52 8.32
-    22.52 -8.32
-    -22.52 -8.32
-    -22.52 8.32
-  ]
-  wallType "orange building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 92.04 42.42 0
-  name "b100"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    20.77 10.73
-    20.77 -10.73
-    -20.77 -10.73
-    -20.77 10.73
-  ]
-  wallType "brick building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 79.41 93.74 0
-  name "b101"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    8.57 23.17
-    8.57 -23.17
-    -8.57 -23.17
-    -8.57 23.17
-  ]
-  wallType "old brick building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 104.01 94.64 0
-  name "b102"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    10.81 20.21
-    10.81 -20.21
-    -10.81 -20.21
-    -10.81 20.21
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 93.81 143.84 0
-  name "b103"
-  floorHeight 3
-  floorNumber 8
-  corners [
-    23.01 10.69
-    23.01 -10.69
-    -23.01 -10.69
-    -23.01 10.69
-  ]
-  wallType "old office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 93.33 171.26 0
-  name "b104"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    20.57 7.73
-    20.57 -7.73
-    -20.57 -7.73
-    -20.57 7.73
-  ]
-  wallType "windowed building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 80.97 219.91 0
-  name "b105"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    8.18 19.90
-    8.18 -19.90
-    -8.18 -19.90
-    -8.18 19.90
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 104.12 217.78 0
-  name "b106"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    10.54 19.61
-    10.54 -19.61
-    -10.54 -19.61
-    -10.54 19.61
-  ]
-  wallType "old office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 156.58 -229.57 0
-  name "b107"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    21.05 12.22
-    21.05 -12.22
-    -21.05 -12.22
-    -21.05 12.22
+    6.69 9.43
+    6.69 -9.43
+    -6.69 -9.43
+    -6.69 9.43
   ]
   wallType "classic building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
+  roofType "slate"
+  roofShape "hipped roof"
+  roofHeight 2.33
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 156.67 -204.18 0
-  name "b108"
-  floorHeight 3
-  floorNumber 11
+  translation 60.24 164.22 0.00
+  name "b074"
+  floorHeight 3.00
+  floorNumber 2
   corners [
-    22.15 8.05
-    22.15 -8.05
-    -22.15 -8.05
-    -22.15 8.05
+    9.29 7.88
+    9.29 -7.88
+    -9.29 -7.88
+    -9.29 7.88
+  ]
+  wallType "classic building"
+  roofType "old tiles"
+  roofShape "hipped roof"
+  roofHeight 2.73
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 55.71 212.17 0.00
+  name "b075"
+  floorHeight 3.00
+  floorNumber 4
+  corners [
+    9.73 7.19
+    9.73 -7.19
+    -9.73 -7.19
+    -9.73 7.19
   ]
   wallType "old office building"
-  roofType "gravel"
+  roofType "bitumen"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 144.25 -168.98 0
-  name "b109"
-  floorHeight 3
-  floorNumber 16
+  translation 109.80 -203.96 0.00
+  name "b076"
+  floorHeight 3.00
+  floorNumber 9
   corners [
-    9.57 10.33
-    9.57 -10.33
-    -9.57 -10.33
-    -9.57 10.33
+    11.26 11.47
+    11.26 -11.47
+    -11.26 -11.47
+    -11.26 11.47
+  ]
+  wallType "office building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 107.66 -150.02 0.00
+  name "b077"
+  floorHeight 3.00
+  floorNumber 7
+  corners [
+    10.45 10.44
+    10.45 -10.44
+    -10.45 -10.44
+    -10.45 10.44
+  ]
+  wallType "highrise"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 110.20 -44.20 0.00
+  name "b078"
+  floorHeight 3.00
+  floorNumber 3
+  corners [
+    8.98 9.00
+    8.98 -9.00
+    -8.98 -9.00
+    -8.98 9.00
+  ]
+  wallType "classic building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 112.90 -8.36 0.00
+  name "b079"
+  floorHeight 3.00
+  floorNumber 2
+  corners [
+    10.97 8.91
+    10.97 -8.91
+    -10.97 -8.91
+    -10.97 8.91
+  ]
+  wallType "brick building"
+  roofType "old tiles"
+  roofShape "hipped roof"
+  roofHeight 3.56
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 99.38 64.77 0.00
+  name "b080"
+  floorHeight 3.00
+  floorNumber 2
+  corners [
+    8.77 6.95
+    8.77 -6.95
+    -8.77 -6.95
+    -8.77 6.95
+  ]
+  wallType "classic building"
+  roofType "old tiles"
+  roofShape "gabled roof"
+  roofHeight 3.03
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 109.79 114.18 0.00
+  name "b081"
+  floorHeight 3.00
+  floorNumber 2
+  corners [
+    10.52 9.13
+    10.52 -9.13
+    -10.52 -9.13
+    -10.52 9.13
+  ]
+  wallType "orange building"
+  roofType "old tiles"
+  roofShape "hipped roof"
+  roofHeight 3.76
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 108.34 165.11 0.00
+  name "b082"
+  floorHeight 3.00
+  floorNumber 2
+  corners [
+    11.25 9.55
+    11.25 -9.55
+    -11.25 -9.55
+    -11.25 9.55
+  ]
+  wallType "residential building"
+  roofType "tiled"
+  roofShape "hipped roof"
+  roofHeight 3.37
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 101.43 219.40 0.00
+  name "b083"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    13.49 11.54
+    13.49 -11.54
+    -13.49 -11.54
+    -13.49 11.54
+  ]
+  wallType "glass highrise"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 170.22 -194.47 0.00
+  name "b084"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    6.34 10.96
+    6.34 -10.96
+    -6.34 -10.96
+    -6.34 10.96
+  ]
+  wallType "concrete building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 160.00 -161.74 0.00
+  name "b085"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    11.99 5.76
+    11.99 -5.76
+    -11.99 -5.76
+    -11.99 5.76
+  ]
+  wallType "office building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 160.00 -122.26 0.00
+  name "b086"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    11.99 5.76
+    11.99 -5.76
+    -11.99 -5.76
+    -11.99 5.76
+  ]
+  wallType "blue glass building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 142.26 -142.00 0.00
+  name "b087"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    5.76 11.19
+    5.76 -11.19
+    -5.76 -11.19
+    -5.76 11.19
+  ]
+  wallType "office building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 177.74 -142.00 0.00
+  name "b088"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    5.76 11.19
+    5.76 -11.19
+    -5.76 -11.19
+    -5.76 11.19
   ]
   wallType "highrise"
   roofType "bitumen"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 167.61 -168.72 0
-  name "b110"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    9.61 10.68
-    9.61 -10.68
-    -9.61 -10.68
-    -9.61 10.68
-  ]
-  wallType "orange building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 143.17 -143.67 0
-  name "b111"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    9.96 10.20
-    9.96 -10.20
-    -9.96 -10.20
-    -9.96 10.20
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 167.93 -143.60 0
-  name "b112"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    9.92 10.03
-    9.92 -10.03
-    -9.92 -10.03
-    -9.92 10.03
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 145.51 -92.23 0
-  name "b113"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    9.56 19.59
-    9.56 -19.59
-    -9.56 -19.59
-    -9.56 19.59
-  ]
-  wallType "office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 167.44 -93.03 0
-  name "b114"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    8.77 20.52
-    8.77 -20.52
-    -8.77 -20.52
-    -8.77 20.52
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 156.70 -44.92 0
-  name "b115"
-  floorHeight 3
-  floorNumber 8
-  corners [
-    19.53 8.25
-    19.53 -8.25
-    -19.53 -8.25
-    -19.53 8.25
-  ]
-  wallType "old office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 155.74 -21.75 0
-  name "b116"
-  floorHeight 3
+  translation 161.84 -85.22 0.00
+  name "b089"
+  floorHeight 3.00
   floorNumber 4
   corners [
-    22.66 10.94
-    22.66 -10.94
-    -22.66 -10.94
-    -22.66 10.94
+    8.18 10.97
+    8.18 -10.97
+    -8.18 -10.97
+    -8.18 10.97
   ]
-  wallType "concrete building"
+  wallType "office building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 150.65 -43.84 0.00
+  name "b090"
+  floorHeight 3.00
+  floorNumber 2
+  corners [
+    8.11 8.47
+    8.11 -8.47
+    -8.11 -8.47
+    -8.11 8.47
+  ]
+  wallType "orange building"
   roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.24
+  roofShape "gabled roof"
+  roofHeight 3.51
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 143.49 34.63 0
-  name "b117"
-  floorHeight 3
-  floorNumber 8
+  translation 160.00 -19.53 0.00
+  name "b091"
+  floorHeight 3.00
+  floorNumber 2
   corners [
-    10.28 19.69
-    10.28 -19.69
-    -10.28 -19.69
-    -10.28 19.69
-  ]
-  wallType "office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 169.33 33.41 0
-  name "b118"
-  floorHeight 3
-  floorNumber 11
-  corners [
-    9.77 19.56
-    9.77 -19.56
-    -9.77 -19.56
-    -9.77 19.56
-  ]
-  wallType "residential building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 144.34 80.04 0
-  name "b119"
-  floorHeight 3
-  floorNumber 9
-  corners [
-    9.85 9.43
-    9.85 -9.43
-    -9.85 -9.43
-    -9.85 9.43
-  ]
-  wallType "office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 168.86 81.19 0
-  name "b120"
-  floorHeight 3
-  floorNumber 9
-  corners [
-    10.63 10.65
-    10.63 -10.65
-    -10.63 -10.65
-    -10.63 10.65
-  ]
-  wallType "old office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 143.92 105.46 0
-  name "b121"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    9.94 9.20
-    9.94 -9.20
-    -9.94 -9.20
-    -9.94 9.20
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 169.56 105.93 0
-  name "b122"
-  floorHeight 3
-  floorNumber 9
-  corners [
-    9.73 9.34
-    9.73 -9.34
-    -9.73 -9.34
-    -9.73 9.34
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 142.29 143.70 0
-  name "b123"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    9.04 10.64
-    9.04 -10.64
-    -9.04 -10.64
-    -9.04 10.64
-  ]
-  wallType "brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 168.25 143.57 0
-  name "b124"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    9.65 10.44
-    9.65 -10.44
-    -9.65 -10.44
-    -9.65 10.44
-  ]
-  wallType "residential building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 143.27 168.44 0
-  name "b125"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.86 9.85
-    9.86 -9.85
-    -9.86 -9.85
-    -9.86 9.85
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 168.57 168.79 0
-  name "b126"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    10.40 10.34
-    10.40 -10.34
-    -10.40 -10.34
-    -10.40 10.34
-  ]
-  wallType "brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 144.88 219.90 0
-  name "b127"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    11.84 21.58
-    11.84 -21.58
-    -11.84 -21.58
-    -11.84 21.58
-  ]
-  wallType "brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 169.89 218.28 0
-  name "b128"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.61 22.48
-    9.61 -22.48
-    -9.61 -22.48
-    -9.61 22.48
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 207.96 -218.92 0
-  name "b129"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    12.46 22.77
-    12.46 -22.77
-    -12.46 -22.77
-    -12.46 22.77
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 232.24 -221.64 0
-  name "b130"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    7.74 19.87
-    7.74 -19.87
-    -7.74 -19.87
-    -7.74 19.87
-  ]
-  wallType "office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 205.75 -169.88 0
-  name "b131"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    10.13 9.47
-    10.13 -9.47
-    -10.13 -9.47
-    -10.13 9.47
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 231.38 -168.93 0
-  name "b132"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    10.07 10.06
-    10.07 -10.06
-    -10.07 -10.06
-    -10.07 10.06
-  ]
-  wallType "orange building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 206.50 -143.49 0
-  name "b133"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.91 9.17
-    9.91 -9.17
-    -9.91 -9.17
-    -9.91 9.17
+    11.55 5.97
+    11.55 -5.97
+    -11.55 -5.97
+    -11.55 5.97
   ]
   wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
+  roofType "tiled"
+  roofShape "gabled roof"
+  roofHeight 3.25
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 232.04 -143.73 0
-  name "b134"
-  floorHeight 3
-  floorNumber 11
+  translation 160.00 19.53 0.00
+  name "b092"
+  floorHeight 3.00
+  floorNumber 2
   corners [
-    9.31 10.71
-    9.31 -10.71
-    -9.31 -10.71
-    -9.31 10.71
+    11.55 5.97
+    11.55 -5.97
+    -11.55 -5.97
+    -11.55 5.97
   ]
-  wallType "old office building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
+  wallType "brick building"
+  roofType "tiled"
+  roofShape "pyramidal roof"
+  roofHeight 2.88
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 219.42 -105.62 0
-  name "b135"
-  floorHeight 3
-  floorNumber 9
+  translation 142.47 0.00 0.00
+  name "b093"
+  floorHeight 3.00
+  floorNumber 3
   corners [
-    22.16 11.22
-    22.16 -11.22
-    -22.16 -11.22
-    -22.16 11.22
-  ]
-  wallType "old office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 220.39 -80.69 0
-  name "b136"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    20.54 9.67
-    20.54 -9.67
-    -20.54 -9.67
-    -20.54 9.67
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 204.75 -29.44 0
-  name "b137"
-  floorHeight 3
-  floorNumber 12
-  corners [
-    8.91 20.45
-    8.91 -20.45
-    -8.91 -20.45
-    -8.91 20.45
-  ]
-  wallType "old office building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 228.82 -30.35 0
-  name "b138"
-  floorHeight 3
-  floorNumber 7
-  corners [
-    10.84 21.96
-    10.84 -21.96
-    -10.84 -21.96
-    -10.84 21.96
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 205.91 31.31 0
-  name "b139"
-  floorHeight 3
-  floorNumber 9
-  corners [
-    9.40 22.44
-    9.40 -22.44
-    -9.40 -22.44
-    -9.40 22.44
-  ]
-  wallType "concrete building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 230.81 33.13 0
-  name "b140"
-  floorHeight 3
-  floorNumber 10
-  corners [
-    9.40 20.24
-    9.40 -20.24
-    -9.40 -20.24
-    -9.40 20.24
-  ]
-  wallType "windowed building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 206.32 80.82 0
-  name "b141"
-  floorHeight 3
-  floorNumber 9
-  corners [
-    10.60 9.35
-    10.60 -9.35
-    -10.60 -9.35
-    -10.60 9.35
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 230.69 80.39 0
-  name "b142"
-  floorHeight 3
-  floorNumber 9
-  corners [
-    9.82 9.45
-    9.82 -9.45
-    -9.82 -9.45
-    -9.82 9.45
+    5.97 10.84
+    5.97 -10.84
+    -5.97 -10.84
+    -5.97 10.84
   ]
   wallType "classic building"
-  roofType "gravel"
+  roofType "sheet metal"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 206.57 106.14 0
-  name "b143"
-  floorHeight 3
-  floorNumber 4
+  translation 177.53 0.00 0.00
+  name "b094"
+  floorHeight 3.00
+  floorNumber 3
   corners [
-    10.25 9.14
-    10.25 -9.14
-    -10.25 -9.14
-    -10.25 9.14
+    5.97 10.84
+    5.97 -10.84
+    -5.97 -10.84
+    -5.97 10.84
+  ]
+  wallType "old office building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 166.44 58.33 0.00
+  name "b095"
+  floorHeight 3.00
+  floorNumber 2
+  corners [
+    11.14 11.62
+    11.14 -11.62
+    -11.14 -11.62
+    -11.14 11.62
+  ]
+  wallType "old house"
+  roofType "old tiles"
+  roofShape "pyramidal roof"
+  roofHeight 2.99
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 152.13 104.87 0.00
+  name "b096"
+  floorHeight 3.00
+  floorNumber 2
+  corners [
+    11.52 9.96
+    11.52 -9.96
+    -11.52 -9.96
+    -11.52 9.96
   ]
   wallType "old brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 231.15 106.20 0
-  name "b144"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.38 10.47
-    9.38 -10.47
-    -9.38 -10.47
-    -9.38 10.47
-  ]
-  wallType "orange building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 219.68 144.28 0
-  name "b145"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    20.57 9.53
-    20.57 -9.53
-    -20.57 -9.53
-    -20.57 9.53
-  ]
-  wallType "old building"
   roofType "tiled"
   roofShape "hipped roof"
-  roofHeight 3.55
+  roofHeight 2.42
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 215.67 168.26 0
-  name "b146"
-  floorHeight 3
-  floorNumber 6
+  translation 153.49 172.55 0.00
+  name "b097"
+  floorHeight 3.00
+  floorNumber 3
   corners [
-    20.01 9.68
-    20.01 -9.68
-    -20.01 -9.68
-    -20.01 9.68
+    11.70 11.38
+    11.70 -11.38
+    -11.70 -11.38
+    -11.70 11.38
   ]
-  wallType "residential building"
+  wallType "office building"
   roofType "gravel"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 216.45 207.43 0
-  name "b147"
-  floorHeight 3
-  floorNumber 6
+  translation 165.29 220.10 0.00
+  name "b098"
+  floorHeight 3.00
+  floorNumber 3
   corners [
-    20.50 11.48
-    20.50 -11.48
-    -20.50 -11.48
-    -20.50 11.48
+    10.61 11.35
+    10.61 -11.35
+    -10.61 -11.35
+    -10.61 11.35
+  ]
+  wallType "concrete building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 207.52 -205.98 0.00
+  name "b099"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    6.83 5.27
+    6.83 -5.27
+    -6.83 -5.27
+    -6.83 5.27
+  ]
+  wallType "office building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 218.73 -153.09 0.00
+  name "b100"
+  floorHeight 3.00
+  floorNumber 8
+  corners [
+    12.31 8.23
+    12.31 -8.23
+    -12.31 -8.23
+    -12.31 8.23
+  ]
+  wallType "blue glass building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 212.77 -91.83 0.00
+  name "b101"
+  floorHeight 3.00
+  floorNumber 5
+  corners [
+    11.03 9.63
+    11.03 -9.63
+    -11.03 -9.63
+    -11.03 9.63
   ]
   wallType "classic building"
-  roofType "gravel"
+  roofType "sheet metal"
   roofShape "flat roof"
-  roofHeight 1.00
+  roofHeight 1.40
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 217.96 233.13 0
-  name "b148"
-  floorHeight 3
+  translation 214.27 -44.29 0.00
+  name "b102"
+  floorHeight 3.00
+  floorNumber 6
+  corners [
+    8.70 9.00
+    8.70 -9.00
+    -8.70 -9.00
+    -8.70 9.00
+  ]
+  wallType "blue glass building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 220.57 -3.92 0.00
+  name "b103"
+  floorHeight 3.00
+  floorNumber 3
+  corners [
+    6.50 11.75
+    6.50 -11.75
+    -6.50 -11.75
+    -6.50 11.75
+  ]
+  wallType "old office building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 216.72 57.75 0.00
+  name "b104"
+  floorHeight 3.00
+  floorNumber 2
+  corners [
+    13.94 10.84
+    13.94 -10.84
+    -13.94 -10.84
+    -13.94 10.84
+  ]
+  wallType "old brick building"
+  roofType "old tiles"
+  roofShape "pyramidal roof"
+  roofHeight 2.58
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 220.21 111.51 0.00
+  name "b105"
+  floorHeight 3.00
+  floorNumber 3
+  corners [
+    11.49 11.48
+    11.49 -11.48
+    -11.49 -11.48
+    -11.49 11.48
+  ]
+  wallType "windowed building"
+  roofType "gravel"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 214.75 163.51 0.00
+  name "b106"
+  floorHeight 3.00
+  floorNumber 3
+  corners [
+    10.99 9.65
+    10.99 -9.65
+    -10.99 -9.65
+    -10.99 9.65
+  ]
+  wallType "concrete building"
+  roofType "sheet metal"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 211.86 221.24 0.00
+  name "b107"
+  floorHeight 3.00
   floorNumber 5
   corners [
-    21.73 8.17
-    21.73 -8.17
-    -21.73 -8.17
-    -21.73 8.17
+    8.79 11.47
+    8.79 -11.47
+    -8.79 -11.47
+    -8.79 11.47
   ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.56
+  wallType "concrete building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.40
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 205.00 195.00 0.00
+  name "b108"
+  floorHeight 3.15
+  floorNumber 26
+  corners [
+    14.00 11.00
+    14.00 -11.00
+    -14.00 -11.00
+    -14.00 11.00
+  ]
+  wallType "glass highrise"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.60
   enableBoundingObject TRUE
 }
 Mavic2Pro {
@@ -2954,6 +3290,32 @@ Mavic2Pro {
     Accelerometer {
     }
     Altimeter {
+    }
+    DistanceSensor {
+      name "ahead"
+      type "laser"
+      translation 0.22 0 0.02
+      aperture 0.01
+      numberOfRays 1
+      lookupTable [ 0 0 0, 30 30 0 ]
+    }
+    DistanceSensor {
+      name "below"
+      type "laser"
+      translation 0 0 -0.05
+      rotation 0 1 0 1.5708
+      aperture 0.05
+      numberOfRays 1
+      lookupTable [ 0 0 0, 40 40 0 ]
+    }
+    DistanceSensor {
+      name "slope"
+      type "laser"
+      translation 0.24 0 0.03
+      rotation 0 1 0 0.25
+      aperture 0.02
+      numberOfRays 1
+      lookupTable [ 0 0 0, 2.5 0 0, 2.51 2.51 0, 40 40 0 ]
     }
   ]
   cameraSlot [

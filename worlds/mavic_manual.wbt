@@ -1,9 +1,9 @@
 #VRML_SIM R2025a utf8
 
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "../projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+EXTERNPROTO "../projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "../projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "../projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 
 WorldInfo {
   info [
@@ -40,6 +40,32 @@ Mavic2Pro {
     Accelerometer {
     }
     Altimeter {
+    }
+    DistanceSensor {
+      name `"ahead`"
+      type `"laser`"
+      translation 0.22 0 0.02
+      aperture 0.01
+      numberOfRays 1
+      lookupTable [ 0 0 0, 30 30 0 ]
+    }
+    DistanceSensor {
+      name `"below`"
+      type `"laser`"
+      translation 0 0 -0.05
+      rotation 0 1 0 1.5708
+      aperture 0.05
+      numberOfRays 1
+      lookupTable [ 0 0 0, 40 40 0 ]
+    }
+    DistanceSensor {
+      name "slope"
+      type "laser"
+      translation 0.24 0 0.03
+      rotation 0 1 0 0.25
+      aperture 0.02
+      numberOfRays 1
+      lookupTable [ 0 0 0, 2.5 0 0, 2.51 2.51 0, 40 40 0 ]
     }
   ]
   cameraSlot [

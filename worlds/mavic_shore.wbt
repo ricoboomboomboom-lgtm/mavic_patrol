@@ -1,18 +1,17 @@
 #VRML_SIM R2025a utf8
 
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Grass.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Asphalt.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/buildings/protos/SimpleBuilding.proto"
+EXTERNPROTO "../projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+EXTERNPROTO "../projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "../projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "../projects/appearances/protos/Grass.proto"
+EXTERNPROTO "../projects/appearances/protos/Asphalt.proto"
+EXTERNPROTO "../projects/objects/buildings/protos/SimpleBuilding.proto"
 
 WorldInfo {
   info [
-    "500 x 500 m demonstration map. Flat takeoff square, 96 m, at the origin."
-    "Launch bat chooses mavic_manual (TX12) or mavic2pro_controller (patrol)."
-    "Patrol takes off to 1 m, scans a 10 x 10 m rectangle, returns, and lands."
-    "Water is visual. The pier and buildings collide."
+    "500 x 500 m. Flat takeoff square about 44 m at the origin."
+    "The ready route goes east along y=-10 and meets one solid obstacle just outside the pad."
+    "The water sits south of a curved promenade. Houses follow the shore; the north is a park."
   ]
   title "Набережная 500 м"
   basicTimeStep 8
@@ -40,9 +39,7 @@ Solid {
     Shape {
       appearance Grass {
         type "mossy"
-        textureTransform TextureTransform {
-          scale 100 100
-        }
+        textureTransform TextureTransform { scale 80 80 }
       }
       geometry Box { size 500 500 0.4 }
     }
@@ -50,1976 +47,4053 @@ Solid {
   boundingObject Box { size 500 500 0.4 }
 }
 Solid {
-  name "water"
+  name "dressing"
   children [
     Pose {
-      translation 0.00 -160.00 0.02
+      translation 0.00 0.00 0.03
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.12 0.34 0.55
+            baseColor 0.62 0.62 0.58
             metalness 0
             roughness 1
           }
-          geometry Box { size 500.00 180.00 0.02 }
+          geometry Box { size 52.00 52.00 0.02 }
         }
       ]
     }
     Pose {
-      translation 0.00 -72.00 0.04
+      translation 0.00 0.00 0.05
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.76 0.71 0.55
+            baseColor 0.45 0.45 0.43
             metalness 0
             roughness 1
           }
-          geometry Box { size 500.00 10.00 0.02 }
+          geometry Box { size 44.00 44.00 0.02 }
         }
       ]
     }
     Pose {
-      translation 0.00 -58.00 0.05
+      translation 0.00 -10.00 0.02
       children [
         Shape {
+          castShadows FALSE
           appearance PBRAppearance {
-            baseColor 0.35 0.35 0.33
+            baseColor 0.32 0.32 0.31
             metalness 0
             roughness 1
           }
-          geometry Box { size 500.00 14.00 0.02 }
+          geometry Box { size 160.00 7.00 0.02 }
+        }
+      ]
+    }
+    Pose {
+      translation 30.00 8.00 0.02
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.32 0.32 0.31
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 7.00 70.00 0.02 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.00 0.00 0.02
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.32 0.32 0.31
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 7.00 90.00 0.02 }
+        }
+      ]
+    }
+    Pose {
+      translation -252.00 -155.94 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 188.12 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation -252.00 -56.88 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation -210.00 -159.46 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 181.09 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation -210.00 -63.91 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation -168.00 -162.04 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 175.92 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation -168.00 -69.08 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation -126.00 -163.00 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 174.00 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation -126.00 -71.00 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation -84.00 -162.07 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 175.86 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation -84.00 -69.14 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation -42.00 -159.51 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 180.98 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation -42.00 -64.02 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.00 -156.00 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 188.00 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.00 -57.00 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 42.00 -152.49 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 195.02 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation 42.00 -49.98 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 84.00 -149.93 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 200.14 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation 84.00 -44.86 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 126.00 -149.00 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 202.00 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation 126.00 -43.00 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 168.00 -149.96 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 200.08 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation 168.00 -44.92 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 210.00 -152.54 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 194.91 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation 210.00 -50.09 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 252.00 -156.06 -0.08
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 48.00 187.88 0.12 }
+        }
+      ]
+    }
+    Pose {
+      translation 252.00 -57.12 0.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.68 0.64 0.56
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 40.00 8.00 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 10.00 -78.00 1.10
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.75 0.75 0.72
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.25 28.00 0.08 }
+        }
+      ]
+    }
+    Pose {
+      translation -150.00 -64.36 7.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.30 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.36 height 4.49 }
+        }
+      ]
+    }
+    Pose {
+      translation -149.60 -64.66 7.93
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.35 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.70 height 3.14 }
+        }
+      ]
+    }
+    Pose {
+      translation -100.00 -64.29 7.86
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.29 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.65 height 4.96 }
+        }
+      ]
+    }
+    Pose {
+      translation -99.60 -64.59 8.85
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.91 height 3.47 }
+        }
+      ]
+    }
+    Pose {
+      translation -40.00 -57.71 8.32
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.29 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.81 height 5.22 }
+        }
+      ]
+    }
+    Pose {
+      translation -39.60 -58.01 9.36
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.02 height 3.65 }
+        }
+      ]
+    }
+    Pose {
+      translation 40.00 -44.29 7.77
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.25 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.62 height 4.91 }
+        }
+      ]
+    }
+    Pose {
+      translation 40.40 -44.59 8.75
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.30 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.89 height 3.44 }
+        }
+      ]
+    }
+    Pose {
+      translation 90.00 -38.37 7.61
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.22 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.56 height 4.82 }
+        }
+      ]
+    }
+    Pose {
+      translation 90.40 -38.67 8.57
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.27 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.84 height 3.37 }
+        }
+      ]
+    }
+    Pose {
+      translation 200.00 -42.62 7.38
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.15 0.24 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.48 height 4.69 }
+        }
+      ]
+    }
+    Pose {
+      translation 200.40 -42.92 8.32
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.29 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.79 height 3.28 }
+        }
+      ]
+    }
+    Pose {
+      translation -36.80 69.18 9.31
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.27 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.16 height 5.78 }
+        }
+      ]
+    }
+    Pose {
+      translation -36.40 68.88 10.47
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.32 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.28 height 4.05 }
+        }
+      ]
+    }
+    Pose {
+      translation -24.53 70.20 8.70
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.16 0.32 0.12
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.95 height 5.43 }
+        }
+      ]
+    }
+    Pose {
+      translation -24.13 69.90 9.79
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.37 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.12 height 3.80 }
+        }
+      ]
+    }
+    Pose {
+      translation -13.32 68.80 8.96
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.29 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.04 height 5.58 }
+        }
+      ]
+    }
+    Pose {
+      translation -12.92 68.50 10.07
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.19 height 3.91 }
+        }
+      ]
+    }
+    Pose {
+      translation 7.33 69.42 7.74
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.23 0.12
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.61 height 4.89 }
+        }
+      ]
+    }
+    Pose {
+      translation 7.73 69.12 8.71
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.28 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.88 height 3.42 }
+        }
+      ]
+    }
+    Pose {
+      translation 20.29 69.35 7.26
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.12
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.44 height 4.62 }
+        }
+      ]
+    }
+    Pose {
+      translation 20.69 69.05 8.19
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.36 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.76 height 3.23 }
+        }
+      ]
+    }
+    Pose {
+      translation 29.88 71.12 8.36
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.37 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.82 height 5.24 }
+        }
+      ]
+    }
+    Pose {
+      translation 30.28 70.82 9.40
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.42 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.03 height 3.67 }
+        }
+      ]
+    }
+    Pose {
+      translation 42.28 70.04 7.35
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.15 0.24 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.47 height 4.67 }
+        }
+      ]
+    }
+    Pose {
+      translation 42.68 69.74 8.28
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.29 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.78 height 3.27 }
+        }
+      ]
+    }
+    Pose {
+      translation 51.13 70.30 9.09
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.32 0.12
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.08 height 5.66 }
+        }
+      ]
+    }
+    Pose {
+      translation 51.53 70.00 10.22
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.37 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.22 height 3.96 }
+        }
+      ]
+    }
+    Pose {
+      translation 62.61 69.26 7.37
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.30 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.48 height 4.68 }
+        }
+      ]
+    }
+    Pose {
+      translation 63.01 68.96 8.31
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.35 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.78 height 3.28 }
+        }
+      ]
+    }
+    Pose {
+      translation 95.07 70.23 6.51
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.29 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.17 height 4.19 }
+        }
+      ]
+    }
+    Pose {
+      translation 95.47 69.93 7.35
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.56 height 2.94 }
+        }
+      ]
+    }
+    Pose {
+      translation 107.74 69.53 9.35
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.25 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.18 height 5.80 }
+        }
+      ]
+    }
+    Pose {
+      translation 108.14 69.23 10.51
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.30 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.29 height 4.06 }
+        }
+      ]
+    }
+    Pose {
+      translation 127.93 69.50 6.06
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.01 height 3.94 }
+        }
+      ]
+    }
+    Pose {
+      translation 128.33 69.20 6.85
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.36 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.45 height 2.76 }
+        }
+      ]
+    }
+    Pose {
+      translation 150.08 69.06 9.32
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.28 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.17 height 5.78 }
+        }
+      ]
+    }
+    Pose {
+      translation 150.48 68.76 10.48
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.33 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.28 height 4.05 }
+        }
+      ]
+    }
+    Pose {
+      translation 163.06 70.18 6.10
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.10 0.36 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.03 height 3.96 }
+        }
+      ]
+    }
+    Pose {
+      translation 163.46 69.88 6.89
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.41 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.46 height 2.77 }
+        }
+      ]
+    }
+    Pose {
+      translation 183.12 69.12 8.89
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.23 0.12
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.01 height 5.54 }
+        }
+      ]
+    }
+    Pose {
+      translation 183.52 68.82 10.00
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.28 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.17 height 3.88 }
+        }
+      ]
+    }
+    Pose {
+      translation 206.40 71.06 5.62
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.29 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.86 height 3.69 }
+        }
+      ]
+    }
+    Pose {
+      translation 206.80 70.76 6.35
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.34 height 2.58 }
+        }
+      ]
+    }
+    Pose {
+      translation 228.58 70.38 5.53
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.15 0.28 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.82 height 3.64 }
+        }
+      ]
+    }
+    Pose {
+      translation 228.98 70.08 6.25
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.33 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.31 height 2.55 }
+        }
+      ]
+    }
+    Pose {
+      translation -5.51 82.49 6.77
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.33 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.26 height 4.34 }
+        }
+      ]
+    }
+    Pose {
+      translation -5.11 82.19 7.64
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.38 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.63 height 3.04 }
+        }
+      ]
+    }
+    Pose {
+      translation 16.46 80.44 7.64
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.22 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.57 height 4.84 }
+        }
+      ]
+    }
+    Pose {
+      translation 16.86 80.14 8.61
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.27 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.85 height 3.38 }
+        }
+      ]
+    }
+    Pose {
+      translation 40.30 81.68 5.93
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.37 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.97 height 3.87 }
+        }
+      ]
+    }
+    Pose {
+      translation 40.70 81.38 6.70
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.42 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.42 height 2.71 }
+        }
+      ]
+    }
+    Pose {
+      translation 61.69 81.36 8.97
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.26 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.04 height 5.59 }
+        }
+      ]
+    }
+    Pose {
+      translation 62.09 81.06 10.09
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.19 height 3.91 }
+        }
+      ]
+    }
+    Pose {
+      translation 72.47 82.56 6.75
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.35 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.26 height 4.33 }
+        }
+      ]
+    }
+    Pose {
+      translation 72.87 82.26 7.62
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.40 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.63 height 3.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 95.05 81.16 8.38
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.25 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.83 height 5.25 }
+        }
+      ]
+    }
+    Pose {
+      translation 95.45 80.86 9.43
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.30 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.04 height 3.68 }
+        }
+      ]
+    }
+    Pose {
+      translation 127.77 81.01 6.01
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.32 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.00 height 3.91 }
+        }
+      ]
+    }
+    Pose {
+      translation 128.17 80.71 6.80
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.37 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.44 height 2.74 }
+        }
+      ]
+    }
+    Pose {
+      translation 137.64 82.71 7.71
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.38 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.60 height 4.87 }
+        }
+      ]
+    }
+    Pose {
+      translation 138.04 82.41 8.69
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.43 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.87 height 3.41 }
+        }
+      ]
+    }
+    Pose {
+      translation 148.69 81.33 5.76
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.32 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.91 height 3.77 }
+        }
+      ]
+    }
+    Pose {
+      translation 149.09 81.03 6.51
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.37 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.37 height 2.64 }
+        }
+      ]
+    }
+    Pose {
+      translation 172.70 82.26 7.79
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.15 0.23 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.62 height 4.92 }
+        }
+      ]
+    }
+    Pose {
+      translation 173.10 81.96 8.77
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.28 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.89 height 3.44 }
+        }
+      ]
+    }
+    Pose {
+      translation 193.78 80.87 6.22
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.15 0.28 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.07 height 4.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 194.18 80.57 7.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.33 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.49 height 2.82 }
+        }
+      ]
+    }
+    Pose {
+      translation 204.52 81.00 8.51
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.16 0.26 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.88 height 5.32 }
+        }
+      ]
+    }
+    Pose {
+      translation 204.92 80.70 9.57
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.07 height 3.73 }
+        }
+      ]
+    }
+    Pose {
+      translation 215.31 81.71 5.73
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.31 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.89 height 3.75 }
+        }
+      ]
+    }
+    Pose {
+      translation 215.71 81.41 6.48
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.36 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.36 height 2.63 }
+        }
+      ]
+    }
+    Pose {
+      translation 225.78 80.92 8.84
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.27 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.00 height 5.51 }
+        }
+      ]
+    }
+    Pose {
+      translation 226.18 80.62 9.94
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.32 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.16 height 3.86 }
+        }
+      ]
+    }
+    Pose {
+      translation -38.70 94.11 9.13
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.10 height 5.68 }
+        }
+      ]
+    }
+    Pose {
+      translation -38.30 93.81 10.27
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.39 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.23 height 3.98 }
+        }
+      ]
+    }
+    Pose {
+      translation -28.15 94.18 7.06
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.26 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.37 height 4.51 }
+        }
+      ]
+    }
+    Pose {
+      translation -27.75 93.88 7.96
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.70 height 3.15 }
+        }
+      ]
+    }
+    Pose {
+      translation -16.34 94.41 9.48
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.32 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.22 height 5.88 }
+        }
+      ]
+    }
+    Pose {
+      translation -15.94 94.11 10.66
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.37 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.32 height 4.11 }
+        }
+      ]
+    }
+    Pose {
+      translation -5.07 93.98 9.44
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.16 0.34 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.21 height 5.85 }
+        }
+      ]
+    }
+    Pose {
+      translation -4.67 93.68 10.61
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.39 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.31 height 4.10 }
+        }
+      ]
+    }
+    Pose {
+      translation 5.41 93.75 5.94
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.27 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.97 height 3.87 }
+        }
+      ]
+    }
+    Pose {
+      translation 5.81 93.45 6.72
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.32 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.42 height 2.71 }
+        }
+      ]
+    }
+    Pose {
+      translation -226.56 79.76 5.96
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.32 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.98 height 3.88 }
+        }
+      ]
+    }
+    Pose {
+      translation -226.16 79.46 6.74
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.37 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.42 height 2.72 }
+        }
+      ]
+    }
+    Pose {
+      translation -212.99 80.44 6.61
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.24 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.21 height 4.25 }
+        }
+      ]
+    }
+    Pose {
+      translation -212.59 80.14 7.46
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.29 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.59 height 2.98 }
+        }
+      ]
+    }
+    Pose {
+      translation -202.54 79.35 8.01
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.10 0.28 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.70 height 5.04 }
+        }
+      ]
+    }
+    Pose {
+      translation -202.14 79.05 9.02
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.33 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.95 height 3.53 }
+        }
+      ]
+    }
+    Pose {
+      translation -165.70 79.30 8.45
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.33 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.86 height 5.29 }
+        }
+      ]
+    }
+    Pose {
+      translation -165.30 79.00 9.50
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.38 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.06 height 3.70 }
+        }
+      ]
+    }
+    Pose {
+      translation -154.78 79.99 5.89
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.36 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.95 height 3.84 }
+        }
+      ]
+    }
+    Pose {
+      translation -154.38 79.69 6.66
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.41 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.40 height 2.69 }
+        }
+      ]
+    }
+    Pose {
+      translation -117.65 80.10 5.51
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.15 0.26 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.82 height 3.63 }
+        }
+      ]
+    }
+    Pose {
+      translation -117.25 79.80 6.24
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.31 height 2.54 }
+        }
+      ]
+    }
+    Pose {
+      translation -105.84 79.66 6.84
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.22 0.12
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.29 height 4.38 }
+        }
+      ]
+    }
+    Pose {
+      translation -105.44 79.36 7.72
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.27 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.65 height 3.07 }
+        }
+      ]
+    }
+    Pose {
+      translation -82.50 80.99 8.77
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.36 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.97 height 5.47 }
+        }
+      ]
+    }
+    Pose {
+      translation -82.10 80.69 9.87
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.41 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.14 height 3.83 }
+        }
+      ]
+    }
+    Pose {
+      translation -214.69 90.22 7.91
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.15 0.25 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.67 height 4.98 }
+        }
+      ]
+    }
+    Pose {
+      translation -214.29 89.92 8.90
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.30 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.92 height 3.49 }
+        }
+      ]
+    }
+    Pose {
+      translation -200.98 90.84 9.67
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.16 0.24 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.29 height 5.99 }
+        }
+      ]
+    }
+    Pose {
+      translation -200.58 90.54 10.87
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.29 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.37 height 4.19 }
+        }
+      ]
+    }
+    Pose {
+      translation -141.27 91.30 9.27
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.37 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.15 height 5.76 }
+        }
+      ]
+    }
+    Pose {
+      translation -140.87 91.00 10.42
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.42 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.27 height 4.03 }
+        }
+      ]
+    }
+    Pose {
+      translation -130.82 91.19 9.55
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.30 0.12
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.25 height 5.91 }
+        }
+      ]
+    }
+    Pose {
+      translation -130.42 90.89 10.73
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.35 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.34 height 4.14 }
+        }
+      ]
+    }
+    Pose {
+      translation -119.02 91.67 9.25
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.35 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.14 height 5.75 }
+        }
+      ]
+    }
+    Pose {
+      translation -118.62 91.37 10.40
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.40 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.26 height 4.02 }
+        }
+      ]
+    }
+    Pose {
+      translation -106.84 90.60 9.33
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.17 height 5.79 }
+        }
+      ]
+    }
+    Pose {
+      translation -106.44 90.30 10.49
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.36 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.28 height 4.05 }
+        }
+      ]
+    }
+    Pose {
+      translation -93.06 91.15 7.12
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.33 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.39 height 4.54 }
+        }
+      ]
+    }
+    Pose {
+      translation -92.66 90.85 8.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.38 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.72 height 3.18 }
+        }
+      ]
+    }
+    Pose {
+      translation -82.53 91.52 5.59
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.29 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.85 height 3.67 }
+        }
+      ]
+    }
+    Pose {
+      translation -82.13 91.22 6.32
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.33 height 2.57 }
+        }
+      ]
+    }
+    Pose {
+      translation -188.76 101.49 6.26
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.32 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.08 height 4.05 }
+        }
+      ]
+    }
+    Pose {
+      translation -188.36 101.19 7.07
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.37 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.50 height 2.84 }
+        }
+      ]
+    }
+    Pose {
+      translation -176.31 102.34 8.03
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.13 0.23 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.71 height 5.05 }
+        }
+      ]
+    }
+    Pose {
+      translation -175.91 102.04 9.04
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.28 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.95 height 3.54 }
+        }
+      ]
+    }
+    Pose {
+      translation -140.68 102.38 8.31
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.16 0.30 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.81 height 5.21 }
+        }
+      ]
+    }
+    Pose {
+      translation -140.28 102.08 9.35
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.35 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.02 height 3.65 }
+        }
+      ]
+    }
+    Pose {
+      translation -117.45 102.67 8.50
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.10 0.33 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.88 height 5.32 }
+        }
+      ]
+    }
+    Pose {
+      translation -117.05 102.37 9.57
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.38 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.07 height 3.73 }
+        }
+      ]
+    }
+    Pose {
+      translation -104.14 102.57 9.12
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.16 0.36 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.10 height 5.67 }
+        }
+      ]
+    }
+    Pose {
+      translation -103.74 102.27 10.26
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.41 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.23 height 3.97 }
+        }
+      ]
+    }
+    Pose {
+      translation -93.60 102.64 8.36
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.34 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.82 height 5.24 }
+        }
+      ]
+    }
+    Pose {
+      translation -93.20 102.34 9.40
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.39 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.03 height 3.67 }
+        }
+      ]
+    }
+    Pose {
+      translation -80.58 102.64 6.34
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.23 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.11 height 4.10 }
+        }
+      ]
+    }
+    Pose {
+      translation -80.18 102.34 7.16
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.28 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.52 height 2.87 }
+        }
+      ]
+    }
+    Pose {
+      translation -225.26 115.15 7.68
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.28 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.58 height 4.85 }
+        }
+      ]
+    }
+    Pose {
+      translation -224.86 114.85 8.65
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.33 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.86 height 3.40 }
+        }
+      ]
+    }
+    Pose {
+      translation -213.13 116.09 8.67
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.14 0.30 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.94 height 5.42 }
+        }
+      ]
+    }
+    Pose {
+      translation -212.73 115.79 9.75
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.35 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.11 height 3.79 }
+        }
+      ]
+    }
+    Pose {
+      translation -187.39 115.33 5.65
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.08
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.87 height 3.71 }
+        }
+      ]
+    }
+    Pose {
+      translation -186.99 115.03 6.39
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.36 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.34 height 2.60 }
+        }
+      ]
+    }
+    Pose {
+      translation -175.87 116.08 9.35
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.11 0.31 0.11
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 3.18 height 5.80 }
+        }
+      ]
+    }
+    Pose {
+      translation -175.47 115.78 10.51
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.36 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 2.29 height 4.06 }
+        }
+      ]
+    }
+    Pose {
+      translation -153.11 116.06 5.52
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.15 0.26 0.12
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.82 height 3.63 }
+        }
+      ]
+    }
+    Pose {
+      translation -152.71 115.76 6.24
+      children [
+        Shape {
+          castShadows FALSE
+          appearance PBRAppearance {
+            baseColor 0.12 0.31 0.09
+            metalness 0
+            roughness 1
+          }
+          geometry Cone { bottomRadius 1.31 height 2.54 }
         }
       ]
     }
   ]
 }
 Solid {
-  translation 30.00 -110.00 0.60
-  name "pier"
+  name "solids"
   children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 0.45 0.40 0.34
-        metalness 0
-        roughness 1
-      }
-      geometry Box { size 8.00 70.00 1.20 }
+    Pose {
+      translation 27.20 -10.20 2.60
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.50 0.46
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 1.80 13.20 5.20 }
+        }
+      ]
+    }
+    Pose {
+      translation 27.20 -16.60 3.50
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.47 0.43 0.39
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 2.40 2.40 7.00 }
+        }
+      ]
+    }
+    Pose {
+      translation 27.20 -3.60 3.50
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.47 0.43 0.39
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 2.40 2.40 7.00 }
+        }
+      ]
+    }
+    Pose {
+      translation 10.00 -78.00 0.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.62 0.58 0.50
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 6.00 28.00 0.50 }
+        }
+      ]
+    }
+    Pose {
+      translation -150.00 -64.36 2.73
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.30 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.46 }
+        }
+      ]
+    }
+    Pose {
+      translation -100.00 -64.29 3.06
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.22 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.12 }
+        }
+      ]
+    }
+    Pose {
+      translation -40.00 -57.71 3.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.31 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.49 }
+        }
+      ]
+    }
+    Pose {
+      translation 40.00 -44.29 3.03
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.05 }
+        }
+      ]
+    }
+    Pose {
+      translation 90.00 -38.37 2.96
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.92 }
+        }
+      ]
+    }
+    Pose {
+      translation 200.00 -42.62 2.87
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.30 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.74 }
+        }
+      ]
+    }
+    Pose {
+      translation -36.80 69.18 3.65
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.29 }
+        }
+      ]
+    }
+    Pose {
+      translation -24.53 70.20 3.40
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.30 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.80 }
+        }
+      ]
+    }
+    Pose {
+      translation -13.32 68.80 3.50
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.00 }
+        }
+      ]
+    }
+    Pose {
+      translation 7.33 69.42 3.01
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.22 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 20.29 69.35 2.82
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.35 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.65 }
+        }
+      ]
+    }
+    Pose {
+      translation 29.88 71.12 3.26
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.52 }
+        }
+      ]
+    }
+    Pose {
+      translation 42.28 70.04 2.86
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.71 }
+        }
+      ]
+    }
+    Pose {
+      translation 51.13 70.30 3.56
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.11 }
+        }
+      ]
+    }
+    Pose {
+      translation 62.61 69.26 2.87
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.33 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.73 }
+        }
+      ]
+    }
+    Pose {
+      translation 95.07 70.23 2.52
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.04 }
+        }
+      ]
+    }
+    Pose {
+      translation 107.74 69.53 3.66
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.32 }
+        }
+      ]
+    }
+    Pose {
+      translation 127.93 69.50 2.34
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.31 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.68 }
+        }
+      ]
+    }
+    Pose {
+      translation 150.08 69.06 3.65
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.29 }
+        }
+      ]
+    }
+    Pose {
+      translation 163.06 70.18 2.36
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.71 }
+        }
+      ]
+    }
+    Pose {
+      translation 183.12 69.12 3.47
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.95 }
+        }
+      ]
+    }
+    Pose {
+      translation 206.40 71.06 2.16
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.30 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.33 }
+        }
+      ]
+    }
+    Pose {
+      translation 228.58 70.38 2.13
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.35 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.25 }
+        }
+      ]
+    }
+    Pose {
+      translation -5.51 82.49 2.62
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.28 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.25 }
+        }
+      ]
+    }
+    Pose {
+      translation 16.46 80.44 2.97
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.35 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.95 }
+        }
+      ]
+    }
+    Pose {
+      translation 40.30 81.68 2.29
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.58 }
+        }
+      ]
+    }
+    Pose {
+      translation 61.69 81.36 3.51
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.02 }
+        }
+      ]
+    }
+    Pose {
+      translation 72.47 82.56 2.62
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.31 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.24 }
+        }
+      ]
+    }
+    Pose {
+      translation 95.05 81.16 3.27
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.54 }
+        }
+      ]
+    }
+    Pose {
+      translation 127.77 81.01 2.32
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.22 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.64 }
+        }
+      ]
+    }
+    Pose {
+      translation 137.64 82.71 3.00
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.35 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.01 }
+        }
+      ]
+    }
+    Pose {
+      translation 148.69 81.33 2.22
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.44 }
+        }
+      ]
+    }
+    Pose {
+      translation 172.70 82.26 3.03
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.07 }
+        }
+      ]
+    }
+    Pose {
+      translation 193.78 80.87 2.41
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.81 }
+        }
+      ]
+    }
+    Pose {
+      translation 204.52 81.00 3.32
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.31 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.64 }
+        }
+      ]
+    }
+    Pose {
+      translation 215.31 81.71 2.21
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.41 }
+        }
+      ]
+    }
+    Pose {
+      translation 225.78 80.92 3.46
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.91 }
+        }
+      ]
+    }
+    Pose {
+      translation -38.70 94.11 3.57
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.15 }
+        }
+      ]
+    }
+    Pose {
+      translation -28.15 94.18 2.74
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.48 }
+        }
+      ]
+    }
+    Pose {
+      translation -16.34 94.41 3.71
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.33 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.43 }
+        }
+      ]
+    }
+    Pose {
+      translation -5.07 93.98 3.69
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.39 }
+        }
+      ]
+    }
+    Pose {
+      translation 5.41 93.75 2.29
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.33 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.59 }
+        }
+      ]
+    }
+    Pose {
+      translation -226.56 79.76 2.30
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.33 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.60 }
+        }
+      ]
+    }
+    Pose {
+      translation -212.99 80.44 2.56
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.12 }
+        }
+      ]
+    }
+    Pose {
+      translation -202.54 79.35 3.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.25 }
+        }
+      ]
+    }
+    Pose {
+      translation -165.70 79.30 3.30
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.59 }
+        }
+      ]
+    }
+    Pose {
+      translation -154.78 79.99 2.27
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.30 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.54 }
+        }
+      ]
+    }
+    Pose {
+      translation -117.65 80.10 2.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.24 }
+        }
+      ]
+    }
+    Pose {
+      translation -105.84 79.66 2.65
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.31 }
+        }
+      ]
+    }
+    Pose {
+      translation -82.50 80.99 3.43
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.85 }
+        }
+      ]
+    }
+    Pose {
+      translation -214.69 90.22 3.08
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.16 }
+        }
+      ]
+    }
+    Pose {
+      translation -200.98 90.84 3.79
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.30 0.22 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.58 }
+        }
+      ]
+    }
+    Pose {
+      translation -141.27 91.30 3.63
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.33 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.26 }
+        }
+      ]
+    }
+    Pose {
+      translation -130.82 91.19 3.74
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.48 }
+        }
+      ]
+    }
+    Pose {
+      translation -119.02 91.67 3.62
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.24 }
+        }
+      ]
+    }
+    Pose {
+      translation -106.84 90.60 3.65
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.30 }
+        }
+      ]
+    }
+    Pose {
+      translation -93.06 91.15 2.76
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.53 }
+        }
+      ]
+    }
+    Pose {
+      translation -82.53 91.52 2.15
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.30 }
+        }
+      ]
+    }
+    Pose {
+      translation -188.76 101.49 2.42
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.32 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.84 }
+        }
+      ]
+    }
+    Pose {
+      translation -176.31 102.34 3.13
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.30 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.26 }
+        }
+      ]
+    }
+    Pose {
+      translation -140.68 102.38 3.24
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.33 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.49 }
+        }
+      ]
+    }
+    Pose {
+      translation -117.45 102.67 3.32
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.22 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.64 }
+        }
+      ]
+    }
+    Pose {
+      translation -104.14 102.57 3.57
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.14 }
+        }
+      ]
+    }
+    Pose {
+      translation -93.60 102.64 3.26
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.28 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.52 }
+        }
+      ]
+    }
+    Pose {
+      translation -80.58 102.64 2.45
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.34 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.90 }
+        }
+      ]
+    }
+    Pose {
+      translation -225.26 115.15 2.99
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.21 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 5.98 }
+        }
+      ]
+    }
+    Pose {
+      translation -213.13 116.09 3.39
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.31 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 6.77 }
+        }
+      ]
+    }
+    Pose {
+      translation -187.39 115.33 2.18
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.29 0.20 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.35 }
+        }
+      ]
+    }
+    Pose {
+      translation -175.87 116.08 3.66
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.28 0.18 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 7.32 }
+        }
+      ]
+    }
+    Pose {
+      translation -153.11 116.06 2.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.33 0.19 0.10
+            metalness 0
+            roughness 1
+          }
+          geometry Box { size 0.42 0.42 4.24 }
+        }
+      ]
     }
   ]
-  boundingObject Box { size 8.00 70.00 1.20 }
+  boundingObject Group {
+    children [
+      Transform {
+        translation 27.20 -10.20 2.60
+        children [
+          Box { size 1.80 13.20 5.20 }
+        ]
+      }
+      Transform {
+        translation 27.20 -16.60 3.50
+        children [
+          Box { size 2.40 2.40 7.00 }
+        ]
+      }
+      Transform {
+        translation 27.20 -3.60 3.50
+        children [
+          Box { size 2.40 2.40 7.00 }
+        ]
+      }
+      Transform {
+        translation 10.00 -78.00 0.25
+        children [
+          Box { size 6.00 28.00 0.50 }
+        ]
+      }
+      Transform {
+        translation -150.00 -64.36 2.73
+        children [
+          Box { size 0.42 0.42 5.46 }
+        ]
+      }
+      Transform {
+        translation -100.00 -64.29 3.06
+        children [
+          Box { size 0.42 0.42 6.12 }
+        ]
+      }
+      Transform {
+        translation -40.00 -57.71 3.25
+        children [
+          Box { size 0.42 0.42 6.49 }
+        ]
+      }
+      Transform {
+        translation 40.00 -44.29 3.03
+        children [
+          Box { size 0.42 0.42 6.05 }
+        ]
+      }
+      Transform {
+        translation 90.00 -38.37 2.96
+        children [
+          Box { size 0.42 0.42 5.92 }
+        ]
+      }
+      Transform {
+        translation 200.00 -42.62 2.87
+        children [
+          Box { size 0.42 0.42 5.74 }
+        ]
+      }
+      Transform {
+        translation -36.80 69.18 3.65
+        children [
+          Box { size 0.42 0.42 7.29 }
+        ]
+      }
+      Transform {
+        translation -24.53 70.20 3.40
+        children [
+          Box { size 0.42 0.42 6.80 }
+        ]
+      }
+      Transform {
+        translation -13.32 68.80 3.50
+        children [
+          Box { size 0.42 0.42 7.00 }
+        ]
+      }
+      Transform {
+        translation 7.33 69.42 3.01
+        children [
+          Box { size 0.42 0.42 6.03 }
+        ]
+      }
+      Transform {
+        translation 20.29 69.35 2.82
+        children [
+          Box { size 0.42 0.42 5.65 }
+        ]
+      }
+      Transform {
+        translation 29.88 71.12 3.26
+        children [
+          Box { size 0.42 0.42 6.52 }
+        ]
+      }
+      Transform {
+        translation 42.28 70.04 2.86
+        children [
+          Box { size 0.42 0.42 5.71 }
+        ]
+      }
+      Transform {
+        translation 51.13 70.30 3.56
+        children [
+          Box { size 0.42 0.42 7.11 }
+        ]
+      }
+      Transform {
+        translation 62.61 69.26 2.87
+        children [
+          Box { size 0.42 0.42 5.73 }
+        ]
+      }
+      Transform {
+        translation 95.07 70.23 2.52
+        children [
+          Box { size 0.42 0.42 5.04 }
+        ]
+      }
+      Transform {
+        translation 107.74 69.53 3.66
+        children [
+          Box { size 0.42 0.42 7.32 }
+        ]
+      }
+      Transform {
+        translation 127.93 69.50 2.34
+        children [
+          Box { size 0.42 0.42 4.68 }
+        ]
+      }
+      Transform {
+        translation 150.08 69.06 3.65
+        children [
+          Box { size 0.42 0.42 7.29 }
+        ]
+      }
+      Transform {
+        translation 163.06 70.18 2.36
+        children [
+          Box { size 0.42 0.42 4.71 }
+        ]
+      }
+      Transform {
+        translation 183.12 69.12 3.47
+        children [
+          Box { size 0.42 0.42 6.95 }
+        ]
+      }
+      Transform {
+        translation 206.40 71.06 2.16
+        children [
+          Box { size 0.42 0.42 4.33 }
+        ]
+      }
+      Transform {
+        translation 228.58 70.38 2.13
+        children [
+          Box { size 0.42 0.42 4.25 }
+        ]
+      }
+      Transform {
+        translation -5.51 82.49 2.62
+        children [
+          Box { size 0.42 0.42 5.25 }
+        ]
+      }
+      Transform {
+        translation 16.46 80.44 2.97
+        children [
+          Box { size 0.42 0.42 5.95 }
+        ]
+      }
+      Transform {
+        translation 40.30 81.68 2.29
+        children [
+          Box { size 0.42 0.42 4.58 }
+        ]
+      }
+      Transform {
+        translation 61.69 81.36 3.51
+        children [
+          Box { size 0.42 0.42 7.02 }
+        ]
+      }
+      Transform {
+        translation 72.47 82.56 2.62
+        children [
+          Box { size 0.42 0.42 5.24 }
+        ]
+      }
+      Transform {
+        translation 95.05 81.16 3.27
+        children [
+          Box { size 0.42 0.42 6.54 }
+        ]
+      }
+      Transform {
+        translation 127.77 81.01 2.32
+        children [
+          Box { size 0.42 0.42 4.64 }
+        ]
+      }
+      Transform {
+        translation 137.64 82.71 3.00
+        children [
+          Box { size 0.42 0.42 6.01 }
+        ]
+      }
+      Transform {
+        translation 148.69 81.33 2.22
+        children [
+          Box { size 0.42 0.42 4.44 }
+        ]
+      }
+      Transform {
+        translation 172.70 82.26 3.03
+        children [
+          Box { size 0.42 0.42 6.07 }
+        ]
+      }
+      Transform {
+        translation 193.78 80.87 2.41
+        children [
+          Box { size 0.42 0.42 4.81 }
+        ]
+      }
+      Transform {
+        translation 204.52 81.00 3.32
+        children [
+          Box { size 0.42 0.42 6.64 }
+        ]
+      }
+      Transform {
+        translation 215.31 81.71 2.21
+        children [
+          Box { size 0.42 0.42 4.41 }
+        ]
+      }
+      Transform {
+        translation 225.78 80.92 3.46
+        children [
+          Box { size 0.42 0.42 6.91 }
+        ]
+      }
+      Transform {
+        translation -38.70 94.11 3.57
+        children [
+          Box { size 0.42 0.42 7.15 }
+        ]
+      }
+      Transform {
+        translation -28.15 94.18 2.74
+        children [
+          Box { size 0.42 0.42 5.48 }
+        ]
+      }
+      Transform {
+        translation -16.34 94.41 3.71
+        children [
+          Box { size 0.42 0.42 7.43 }
+        ]
+      }
+      Transform {
+        translation -5.07 93.98 3.69
+        children [
+          Box { size 0.42 0.42 7.39 }
+        ]
+      }
+      Transform {
+        translation 5.41 93.75 2.29
+        children [
+          Box { size 0.42 0.42 4.59 }
+        ]
+      }
+      Transform {
+        translation -226.56 79.76 2.30
+        children [
+          Box { size 0.42 0.42 4.60 }
+        ]
+      }
+      Transform {
+        translation -212.99 80.44 2.56
+        children [
+          Box { size 0.42 0.42 5.12 }
+        ]
+      }
+      Transform {
+        translation -202.54 79.35 3.12
+        children [
+          Box { size 0.42 0.42 6.25 }
+        ]
+      }
+      Transform {
+        translation -165.70 79.30 3.30
+        children [
+          Box { size 0.42 0.42 6.59 }
+        ]
+      }
+      Transform {
+        translation -154.78 79.99 2.27
+        children [
+          Box { size 0.42 0.42 4.54 }
+        ]
+      }
+      Transform {
+        translation -117.65 80.10 2.12
+        children [
+          Box { size 0.42 0.42 4.24 }
+        ]
+      }
+      Transform {
+        translation -105.84 79.66 2.65
+        children [
+          Box { size 0.42 0.42 5.31 }
+        ]
+      }
+      Transform {
+        translation -82.50 80.99 3.43
+        children [
+          Box { size 0.42 0.42 6.85 }
+        ]
+      }
+      Transform {
+        translation -214.69 90.22 3.08
+        children [
+          Box { size 0.42 0.42 6.16 }
+        ]
+      }
+      Transform {
+        translation -200.98 90.84 3.79
+        children [
+          Box { size 0.42 0.42 7.58 }
+        ]
+      }
+      Transform {
+        translation -141.27 91.30 3.63
+        children [
+          Box { size 0.42 0.42 7.26 }
+        ]
+      }
+      Transform {
+        translation -130.82 91.19 3.74
+        children [
+          Box { size 0.42 0.42 7.48 }
+        ]
+      }
+      Transform {
+        translation -119.02 91.67 3.62
+        children [
+          Box { size 0.42 0.42 7.24 }
+        ]
+      }
+      Transform {
+        translation -106.84 90.60 3.65
+        children [
+          Box { size 0.42 0.42 7.30 }
+        ]
+      }
+      Transform {
+        translation -93.06 91.15 2.76
+        children [
+          Box { size 0.42 0.42 5.53 }
+        ]
+      }
+      Transform {
+        translation -82.53 91.52 2.15
+        children [
+          Box { size 0.42 0.42 4.30 }
+        ]
+      }
+      Transform {
+        translation -188.76 101.49 2.42
+        children [
+          Box { size 0.42 0.42 4.84 }
+        ]
+      }
+      Transform {
+        translation -176.31 102.34 3.13
+        children [
+          Box { size 0.42 0.42 6.26 }
+        ]
+      }
+      Transform {
+        translation -140.68 102.38 3.24
+        children [
+          Box { size 0.42 0.42 6.49 }
+        ]
+      }
+      Transform {
+        translation -117.45 102.67 3.32
+        children [
+          Box { size 0.42 0.42 6.64 }
+        ]
+      }
+      Transform {
+        translation -104.14 102.57 3.57
+        children [
+          Box { size 0.42 0.42 7.14 }
+        ]
+      }
+      Transform {
+        translation -93.60 102.64 3.26
+        children [
+          Box { size 0.42 0.42 6.52 }
+        ]
+      }
+      Transform {
+        translation -80.58 102.64 2.45
+        children [
+          Box { size 0.42 0.42 4.90 }
+        ]
+      }
+      Transform {
+        translation -225.26 115.15 2.99
+        children [
+          Box { size 0.42 0.42 5.98 }
+        ]
+      }
+      Transform {
+        translation -213.13 116.09 3.39
+        children [
+          Box { size 0.42 0.42 6.77 }
+        ]
+      }
+      Transform {
+        translation -187.39 115.33 2.18
+        children [
+          Box { size 0.42 0.42 4.35 }
+        ]
+      }
+      Transform {
+        translation -175.87 116.08 3.66
+        children [
+          Box { size 0.42 0.42 7.32 }
+        ]
+      }
+      Transform {
+        translation -153.11 116.06 2.12
+        children [
+          Box { size 0.42 0.42 4.24 }
+        ]
+      }
+    ]
+  }
 }
 SimpleBuilding {
-  translation -229.75 31.88 0
+  translation -90.00 -28.00 0.00
   name "b001"
-  floorHeight 3
-  floorNumber 6
+  floorHeight 3.10
+  floorNumber 3
   corners [
-    11.80 22.41
-    11.80 -22.41
-    -11.80 -22.41
-    -11.80 22.41
+    6.29 5.03
+    6.29 -5.03
+    -6.29 -5.03
+    -6.29 5.03
   ]
-  wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
+  wallType "orange building"
+  roofType "old tiles"
+  roofShape "pyramidal roof"
+  roofHeight 3.72
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -204.75 31.57 0
+  translation -20.00 -36.00 0.00
   name "b002"
-  floorHeight 3
+  floorHeight 3.10
   floorNumber 3
   corners [
-    9.10 20.16
-    9.10 -20.16
-    -9.10 -20.16
-    -9.10 20.16
+    9.47 6.05
+    9.47 -6.05
+    -9.47 -6.05
+    -9.47 6.05
   ]
-  wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.41
+  wallType "orange building"
+  roofType "old tiles"
+  roofShape "gabled roof"
+  roofHeight 2.64
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -231.75 80.31 0
+  translation 55.00 -30.00 0.00
   name "b003"
-  floorHeight 3
-  floorNumber 2
+  floorHeight 3.10
+  floorNumber 3
   corners [
-    9.18 9.63
-    9.18 -9.63
-    -9.18 -9.63
-    -9.18 9.63
+    9.31 7.29
+    9.31 -7.29
+    -9.31 -7.29
+    -9.31 7.29
   ]
-  wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.50
+  wallType "old house"
+  roofType "old tiles"
+  roofShape "gabled roof"
+  roofHeight 2.22
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -206.30 81.60 0
+  translation 95.00 -22.00 0.00
   name "b004"
-  floorHeight 3
-  floorNumber 2
+  floorHeight 3.10
+  floorNumber 3
   corners [
-    9.64 9.14
-    9.64 -9.14
-    -9.64 -9.14
-    -9.64 9.14
+    9.96 5.27
+    9.96 -5.27
+    -9.96 -5.27
+    -9.96 5.27
   ]
   wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.70
+  roofType "old tiles"
+  roofShape "gabled roof"
+  roofHeight 2.27
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -231.10 107.33 0
+  translation 140.00 -34.00 0.00
   name "b005"
-  floorHeight 3
-  floorNumber 2
+  floorHeight 3.10
+  floorNumber 3
   corners [
-    10.43 9.54
-    10.43 -9.54
-    -10.43 -9.54
-    -10.43 9.54
+    9.76 5.85
+    9.76 -5.85
+    -9.76 -5.85
+    -9.76 5.85
   ]
-  wallType "classic building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.51
+  wallType "old house"
+  roofType "old tiles"
+  roofShape "gabled roof"
+  roofHeight 3.61
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation -206.43 106.44 0
+  translation 185.00 -26.00 0.00
   name "b006"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    10.40 9.97
-    10.40 -9.97
-    -10.40 -9.97
-    -10.40 9.97
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -231.26 156.77 0
-  name "b007"
-  floorHeight 3
-  floorNumber 3
-  corners [
-    9.34 22.24
-    9.34 -22.24
-    -9.34 -22.24
-    -9.34 22.24
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.79
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -205.16 157.72 0
-  name "b008"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.25 21.46
-    9.25 -21.46
-    -9.25 -21.46
-    -9.25 21.46
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.69
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -231.31 219.02 0
-  name "b009"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    10.68 22.90
-    10.68 -22.90
-    -10.68 -22.90
-    -10.68 22.90
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.85
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -205.63 220.30 0
-  name "b010"
-  floorHeight 3
+  floorHeight 3.10
   floorNumber 2
   corners [
-    9.98 19.57
-    9.98 -19.57
-    -9.98 -19.57
-    -9.98 19.57
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.55
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -155.84 18.78 0
-  name "b011"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    19.99 9.71
-    19.99 -9.71
-    -19.99 -9.71
-    -19.99 9.71
-  ]
-  wallType "concrete building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.79
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -157.47 43.91 0
-  name "b012"
-  floorHeight 3
-  floorNumber 3
-  corners [
-    22.02 10.45
-    22.02 -10.45
-    -22.02 -10.45
-    -22.02 10.45
-  ]
-  wallType "old brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.63
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -168.98 80.37 0
-  name "b013"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    10.24 9.82
-    10.24 -9.82
-    -10.24 -9.82
-    -10.24 9.82
+    7.23 5.44
+    7.23 -5.44
+    -7.23 -5.44
+    -7.23 5.44
   ]
   wallType "brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.69
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -143.82 81.11 0
-  name "b014"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    10.05 9.62
-    10.05 -9.62
-    -10.05 -9.62
-    -10.05 9.62
-  ]
-  wallType "brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.71
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -167.98 107.69 0
-  name "b015"
-  floorHeight 3
-  floorNumber 3
-  corners [
-    9.86 9.12
-    9.86 -9.12
-    -9.86 -9.12
-    -9.86 9.12
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.82
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -143.54 105.60 0
-  name "b016"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    10.46 9.29
-    10.46 -9.29
-    -10.46 -9.29
-    -10.46 9.29
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.55
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -168.18 156.12 0
-  name "b017"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    9.47 21.89
-    9.47 -21.89
-    -9.47 -21.89
-    -9.47 21.89
-  ]
-  wallType "classic building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -143.51 155.93 0
-  name "b018"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.78 20.86
-    9.78 -20.86
-    -9.78 -20.86
-    -9.78 20.86
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.40
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -155.35 206.08 0
-  name "b019"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    22.08 10.05
-    22.08 -10.05
-    -22.08 -10.05
-    -22.08 10.05
-  ]
-  wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -156.60 231.24 0
-  name "b020"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    20.45 10.62
-    20.45 -10.62
-    -20.45 -10.62
-    -20.45 10.62
-  ]
-  wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -106.59 31.75 0
-  name "b021"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    10.30 20.20
-    10.30 -20.20
-    -10.30 -20.20
-    -10.30 20.20
-  ]
-  wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -80.20 31.32 0
-  name "b022"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    7.89 20.81
-    7.89 -20.81
-    -7.89 -20.81
-    -7.89 20.81
-  ]
-  wallType "old building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.88
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -105.92 80.81 0
-  name "b023"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    9.73 9.87
-    9.73 -9.87
-    -9.73 -9.87
-    -9.73 9.87
-  ]
-  wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.96
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -79.86 81.31 0
-  name "b024"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    9.16 10.57
-    9.16 -10.57
-    -9.16 -10.57
-    -9.16 10.57
-  ]
-  wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.65
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -106.12 106.97 0
-  name "b025"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    10.55 9.44
-    10.55 -9.44
-    -10.55 -9.44
-    -10.55 9.44
-  ]
-  wallType "brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -81.44 105.72 0
-  name "b026"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    10.51 10.17
-    10.51 -10.17
-    -10.51 -10.17
-    -10.51 10.17
-  ]
-  wallType "old building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -93.56 144.57 0
-  name "b027"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    23.04 11.14
-    23.04 -11.14
-    -23.04 -11.14
-    -23.04 11.14
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -93.69 169.50 0
-  name "b028"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    22.97 9.66
-    22.97 -9.66
-    -22.97 -9.66
-    -22.97 9.66
-  ]
-  wallType "brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.25
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -107.11 206.77 0
-  name "b029"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.18 9.64
-    9.18 -9.64
-    -9.18 -9.64
-    -9.18 9.64
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -80.56 206.55 0
-  name "b030"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    9.59 9.05
-    9.59 -9.05
-    -9.59 -9.05
-    -9.59 9.05
-  ]
-  wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.98
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -106.31 231.86 0
-  name "b031"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    10.64 9.33
-    10.64 -9.33
-    -10.64 -9.33
-    -10.64 9.33
-  ]
-  wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.94
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -80.24 231.75 0
-  name "b032"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    9.49 10.25
-    9.49 -10.25
-    -9.49 -10.25
-    -9.49 10.25
-  ]
-  wallType "old brick building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -43.43 81.30 0
-  name "b033"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    10.00 10.55
-    10.00 -10.55
-    -10.00 -10.55
-    -10.00 10.55
-  ]
-  wallType "old building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -18.67 81.45 0
-  name "b034"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    10.39 9.98
-    10.39 -9.98
-    -10.39 -9.98
-    -10.39 9.98
-  ]
-  wallType "brick building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -43.52 105.96 0
-  name "b035"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.58 10.10
-    9.58 -10.10
-    -9.58 -10.10
-    -9.58 10.10
-  ]
-  wallType "old building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -18.90 107.19 0
-  name "b036"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    10.59 9.74
-    10.59 -9.74
-    -10.59 -9.74
-    -10.59 9.74
-  ]
-  wallType "brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -28.50 145.22 0
-  name "b037"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    19.64 11.58
-    19.64 -11.58
-    -19.64 -11.58
-    -19.64 11.58
-  ]
-  wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -32.82 170.57 0
-  name "b038"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    21.25 8.84
-    21.25 -8.84
-    -21.25 -8.84
-    -21.25 8.84
-  ]
-  wallType "classic building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -43.26 206.61 0
-  name "b039"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    10.20 10.02
-    10.20 -10.02
-    -10.20 -10.02
-    -10.20 10.02
-  ]
-  wallType "residential building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -18.74 207.32 0
-  name "b040"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    10.71 9.55
-    10.71 -9.55
-    -10.71 -9.55
-    -10.71 9.55
-  ]
-  wallType "orange building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -43.49 231.53 0
-  name "b041"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    9.87 10.47
-    9.87 -10.47
-    -9.87 -10.47
-    -9.87 10.47
-  ]
-  wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.32
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation -19.79 231.08 0
-  name "b042"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.48 10.01
-    9.48 -10.01
-    -9.48 -10.01
-    -9.48 10.01
-  ]
-  wallType "orange building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 19.83 93.61 0
-  name "b043"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    10.99 21.01
-    10.99 -21.01
-    -10.99 -21.01
-    -10.99 21.01
-  ]
-  wallType "orange building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 44.18 93.36 0
-  name "b044"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    8.94 20.23
-    8.94 -20.23
-    -8.94 -20.23
-    -8.94 20.23
-  ]
-  wallType "brick building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 18.62 143.63 0
-  name "b045"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    10.10 10.39
-    10.10 -10.39
-    -10.10 -10.39
-    -10.10 10.39
-  ]
-  wallType "classic building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.57
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 44.12 143.82 0
-  name "b046"
-  floorHeight 3
-  floorNumber 3
-  corners [
-    9.58 9.69
-    9.58 -9.69
-    -9.58 -9.69
-    -9.58 9.69
-  ]
-  wallType "old building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.90
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 18.77 169.89 0
-  name "b047"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    10.60 9.41
-    10.60 -9.41
-    -10.60 -9.41
-    -10.60 9.41
-  ]
-  wallType "old building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 43.56 167.41 0
-  name "b048"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    10.55 9.34
-    10.55 -9.34
-    -10.55 -9.34
-    -10.55 9.34
-  ]
-  wallType "old brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.80
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 20.84 218.27 0
-  name "b049"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.83 21.35
-    9.83 -21.35
-    -9.83 -21.35
-    -9.83 21.35
-  ]
-  wallType "old building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 44.29 219.23 0
-  name "b050"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    9.08 20.16
-    9.08 -20.16
-    -9.08 -20.16
-    -9.08 20.16
-  ]
-  wallType "brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.46
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 82.63 30.23 0
-  name "b051"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    11.71 21.95
-    11.71 -21.95
-    -11.71 -21.95
-    -11.71 21.95
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.10
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 107.87 33.30 0
-  name "b052"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    8.83 21.04
-    8.83 -21.04
-    -8.83 -21.04
-    -8.83 21.04
-  ]
-  wallType "old building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 94.52 81.58 0
-  name "b053"
-  floorHeight 3
-  floorNumber 3
-  corners [
-    22.44 9.56
-    22.44 -9.56
-    -22.44 -9.56
-    -22.44 9.56
-  ]
-  wallType "concrete building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.69
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 94.17 106.19 0
-  name "b054"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    22.61 9.78
-    22.61 -9.78
-    -22.61 -9.78
-    -22.61 9.78
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.43
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 81.91 156.26 0
-  name "b055"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.85 22.91
-    9.85 -22.91
-    -9.85 -22.91
-    -9.85 22.91
-  ]
-  wallType "old building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.12
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 106.60 155.52 0
-  name "b056"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    9.56 20.43
-    9.56 -20.43
-    -9.56 -20.43
-    -9.56 20.43
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.27
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 81.31 216.42 0
-  name "b057"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.78 20.61
-    9.78 -20.61
-    -9.78 -20.61
-    -9.78 20.61
-  ]
-  wallType "classic building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 105.09 218.57 0
-  name "b058"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.57 20.11
-    9.57 -20.11
-    -9.57 -20.11
-    -9.57 20.11
-  ]
-  wallType "classic building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.58
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 144.50 18.70 0
-  name "b059"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    9.99 10.65
-    9.99 -10.65
-    -9.99 -10.65
-    -9.99 10.65
-  ]
-  wallType "brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.63
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 168.43 18.70 0
-  name "b060"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.06 10.17
-    9.06 -10.17
-    -9.06 -10.17
-    -9.06 10.17
-  ]
-  wallType "brick building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 144.41 42.82 0
-  name "b061"
-  floorHeight 3
-  floorNumber 3
-  corners [
-    9.94 9.50
-    9.94 -9.50
-    -9.94 -9.50
-    -9.94 9.50
-  ]
-  wallType "old building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 168.66 44.05 0
-  name "b062"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.48 10.28
-    9.48 -10.28
-    -9.48 -10.28
-    -9.48 10.28
-  ]
-  wallType "old building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 154.80 80.28 0
-  name "b063"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    20.48 8.18
-    20.48 -8.18
-    -20.48 -8.18
-    -20.48 8.18
-  ]
-  wallType "residential building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.23
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 155.17 104.56 0
-  name "b064"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    22.08 12.02
-    22.08 -12.02
-    -22.08 -12.02
-    -22.08 12.02
-  ]
-  wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 143.55 143.75 0
-  name "b065"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    9.94 10.65
-    9.94 -10.65
-    -9.94 -10.65
-    -9.94 10.65
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.02
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 168.76 143.33 0
-  name "b066"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    10.59 10.30
-    10.59 -10.30
-    -10.59 -10.30
-    -10.59 10.30
-  ]
-  wallType "orange building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.56
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 143.58 169.20 0
-  name "b067"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    10.46 9.58
-    10.46 -9.58
-    -10.46 -9.58
-    -10.46 9.58
-  ]
-  wallType "orange building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 169.11 168.78 0
-  name "b068"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    9.13 10.67
-    9.13 -10.67
-    -9.13 -10.67
-    -9.13 10.67
-  ]
-  wallType "brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.98
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 142.29 218.99 0
-  name "b069"
-  floorHeight 3
-  floorNumber 3
-  corners [
-    9.25 20.60
-    9.25 -20.60
-    -9.25 -20.60
-    -9.25 20.60
-  ]
-  wallType "old building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.46
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 167.90 218.93 0
-  name "b070"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    11.50 22.76
-    11.50 -22.76
-    -11.50 -22.76
-    -11.50 22.76
-  ]
-  wallType "classic building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 206.27 17.96 0
-  name "b071"
-  floorHeight 3
-  floorNumber 4
-  corners [
-    10.65 9.68
-    10.65 -9.68
-    -10.65 -9.68
-    -10.65 9.68
-  ]
-  wallType "classic building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 3.93
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 231.43 17.99 0
-  name "b072"
-  floorHeight 3
-  floorNumber 2
-  corners [
-    9.58 9.98
-    9.58 -9.98
-    -9.58 -9.98
-    -9.58 9.98
-  ]
-  wallType "residential building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 206.21 43.75 0
-  name "b073"
-  floorHeight 3
-  floorNumber 5
-  corners [
-    9.27 10.43
-    9.27 -10.43
-    -9.27 -10.43
-    -9.27 10.43
-  ]
-  wallType "old brick building"
   roofType "tiled"
   roofShape "hipped roof"
   roofHeight 3.07
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 231.77 44.28 0
-  name "b074"
-  floorHeight 3
+  translation -140.00 -20.00 0.00
+  name "b007"
+  floorHeight 3.10
   floorNumber 2
   corners [
-    10.17 10.16
-    10.17 -10.16
-    -10.17 -10.16
-    -10.17 10.16
+    7.81 5.02
+    7.81 -5.02
+    -7.81 -5.02
+    -7.81 5.02
   ]
-  wallType "classic building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
+  wallType "residential building"
+  roofType "old tiles"
+  roofShape "gabled roof"
+  roofHeight 3.16
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 220.46 79.21 0
-  name "b075"
-  floorHeight 3
-  floorNumber 5
+  translation -170.00 20.00 0.00
+  name "b008"
+  floorHeight 3.10
+  floorNumber 2
   corners [
-    20.21 8.28
-    20.21 -8.28
-    -20.21 -8.28
-    -20.21 8.28
+    6.99 7.01
+    6.99 -7.01
+    -6.99 -7.01
+    -6.99 7.01
   ]
   wallType "classic building"
-  roofType "tiled"
+  roofType "slate"
   roofShape "hipped roof"
-  roofHeight 2.53
+  roofHeight 2.59
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 217.71 104.62 0
-  name "b076"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    20.37 11.94
-    20.37 -11.94
-    -20.37 -11.94
-    -20.37 11.94
-  ]
-  wallType "concrete building"
-  roofType "gravel"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 206.05 156.05 0
-  name "b077"
-  floorHeight 3
+  translation 160.00 10.00 0.00
+  name "b009"
+  floorHeight 3.10
   floorNumber 3
   corners [
-    9.34 22.67
-    9.34 -22.67
-    -9.34 -22.67
-    -9.34 22.67
+    9.16 6.06
+    9.16 -6.06
+    -9.16 -6.06
+    -9.16 6.06
   ]
-  wallType "old building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
+  wallType "residential building"
+  roofType "old tiles"
+  roofShape "hipped roof"
+  roofHeight 3.52
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 231.49 157.63 0
-  name "b078"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    10.42 20.88
-    10.42 -20.88
-    -10.42 -20.88
-    -10.42 20.88
-  ]
-  wallType "old brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 206.70 206.55 0
-  name "b079"
-  floorHeight 3
-  floorNumber 6
-  corners [
-    9.17 9.17
-    9.17 -9.17
-    -9.17 -9.17
-    -9.17 9.17
-  ]
-  wallType "brick building"
-  roofType "bitumen"
-  roofShape "flat roof"
-  roofHeight 1.00
-  enableBoundingObject TRUE
-}
-SimpleBuilding {
-  translation 231.21 206.54 0
-  name "b080"
-  floorHeight 3
+  translation 200.00 40.00 0.00
+  name "b010"
+  floorHeight 3.10
   floorNumber 2
   corners [
-    10.62 10.18
-    10.62 -10.18
-    -10.62 -10.18
-    -10.62 10.18
+    6.27 7.17
+    6.27 -7.17
+    -6.27 -7.17
+    -6.27 7.17
   ]
   wallType "brick building"
-  roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.99
+  roofType "old tiles"
+  roofShape "pyramidal roof"
+  roofHeight 3.68
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 207.22 231.65 0
-  name "b081"
-  floorHeight 3
+  translation -120.00 40.00 0.00
+  name "b011"
+  floorHeight 3.20
   floorNumber 4
   corners [
-    9.32 10.28
-    9.32 -10.28
-    -9.32 -10.28
-    -9.32 10.28
+    8.00 7.00
+    8.00 -7.00
+    -8.00 -7.00
+    -8.00 7.00
   ]
   wallType "classic building"
-  roofType "tiled"
+  roofType "slate"
   roofShape "hipped roof"
-  roofHeight 3.67
+  roofHeight 3.20
   enableBoundingObject TRUE
 }
 SimpleBuilding {
-  translation 231.68 231.62 0
-  name "b082"
-  floorHeight 3
+  translation 70.00 55.00 0.00
+  name "b012"
+  floorHeight 3.20
+  floorNumber 3
+  corners [
+    11.00 7.00
+    11.00 -7.00
+    -11.00 -7.00
+    -11.00 7.00
+  ]
+  wallType "windowed building"
+  roofType "bitumen"
+  roofShape "flat roof"
+  roofHeight 1.30
+  enableBoundingObject TRUE
+}
+SimpleBuilding {
+  translation 120.00 90.00 0.00
+  name "b013"
+  floorHeight 3.20
   floorNumber 2
   corners [
-    10.03 10.10
-    10.03 -10.10
-    -10.03 -10.10
-    -10.03 10.10
+    7.00 6.00
+    7.00 -6.00
+    -7.00 -6.00
+    -7.00 6.00
   ]
   wallType "orange building"
   roofType "tiled"
-  roofShape "hipped roof"
-  roofHeight 2.86
+  roofShape "gabled roof"
+  roofHeight 2.80
   enableBoundingObject TRUE
-}
-Solid {
-  name "trees"
-  children [
-    Shape {
-      castShadows FALSE
-      appearance PBRAppearance {
-        baseColorMap ImageTexture {
-          url [
-            "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/trees/protos/textures/trees.png"
-          ]
-          repeatS FALSE
-          repeatT FALSE
-        }
-        metalness 0
-        roughness 1
-      }
-      geometry IndexedFaceSet {
-        coord Coordinate {
-          point [
-            -231.79 -48.13 0.00
-            -229.87 -49.79 0.00
-            -228.21 -47.87 0.00
-            -230.13 -46.21 0.00
-            -231.79 -48.13 6.23
-            -229.87 -49.79 6.23
-            -228.21 -47.87 6.23
-            -230.13 -46.21 6.23
-            -210.47 -48.95 0.00
-            -211.05 -46.47 0.00
-            -213.53 -47.05 0.00
-            -212.95 -49.53 0.00
-            -210.47 -48.95 6.53
-            -211.05 -46.47 6.53
-            -213.53 -47.05 6.53
-            -212.95 -49.53 6.53
-            -195.62 -48.78 0.00
-            -193.22 -49.62 0.00
-            -192.38 -47.22 0.00
-            -194.78 -46.38 0.00
-            -195.62 -48.78 7.01
-            -193.22 -49.62 7.01
-            -192.38 -47.22 7.01
-            -194.78 -46.38 7.01
-            -175.13 -49.58 0.00
-            -174.42 -47.13 0.00
-            -176.87 -46.42 0.00
-            -177.58 -48.87 0.00
-            -175.13 -49.58 8.03
-            -174.42 -47.13 8.03
-            -176.87 -46.42 8.03
-            -177.58 -48.87 8.03
-            -156.75 -49.30 0.00
-            -156.70 -46.75 0.00
-            -159.25 -46.70 0.00
-            -159.30 -49.25 0.00
-            -156.75 -49.30 8.39
-            -156.70 -46.75 8.39
-            -159.25 -46.70 8.39
-            -159.30 -49.25 8.39
-            -139.13 -49.57 0.00
-            -138.43 -47.13 0.00
-            -140.87 -46.43 0.00
-            -141.57 -48.87 0.00
-            -139.13 -49.57 6.89
-            -138.43 -47.13 6.89
-            -140.87 -46.43 6.89
-            -141.57 -48.87 6.89
-            -123.68 -48.64 0.00
-            -121.36 -49.68 0.00
-            -120.32 -47.36 0.00
-            -122.64 -46.32 0.00
-            -123.68 -48.64 5.69
-            -121.36 -49.68 5.69
-            -120.32 -47.36 5.69
-            -122.64 -46.32 5.69
-            -104.90 -49.56 0.00
-            -102.44 -48.90 0.00
-            -103.10 -46.44 0.00
-            -105.56 -47.10 0.00
-            -104.90 -49.56 5.67
-            -102.44 -48.90 5.67
-            -103.10 -46.44 5.67
-            -105.56 -47.10 5.67
-            -84.20 -48.04 0.00
-            -85.96 -46.20 0.00
-            -87.80 -47.96 0.00
-            -86.04 -49.80 0.00
-            -84.20 -48.04 5.91
-            -85.96 -46.20 5.91
-            -87.80 -47.96 5.91
-            -86.04 -49.80 5.91
-            -69.77 -48.35 0.00
-            -67.65 -49.77 0.00
-            -66.23 -47.65 0.00
-            -68.35 -46.23 0.00
-            -69.77 -48.35 7.26
-            -67.65 -49.77 7.26
-            -66.23 -47.65 7.26
-            -68.35 -46.23 7.26
-            -49.47 -49.72 0.00
-            -48.28 -47.47 0.00
-            -50.53 -46.28 0.00
-            -51.72 -48.53 0.00
-            -49.47 -49.72 5.81
-            -48.28 -47.47 5.81
-            -50.53 -46.28 5.81
-            -51.72 -48.53 5.81
-            56.23 -48.35 0.00
-            58.35 -49.77 0.00
-            59.77 -47.65 0.00
-            57.65 -46.23 0.00
-            56.23 -48.35 6.36
-            58.35 -49.77 6.36
-            59.77 -47.65 6.36
-            57.65 -46.23 6.36
-            74.26 -48.46 0.00
-            76.46 -49.74 0.00
-            77.74 -47.54 0.00
-            75.54 -46.26 0.00
-            74.26 -48.46 8.42
-            76.46 -49.74 8.42
-            77.74 -47.54 8.42
-            75.54 -46.26 8.42
-            92.25 -48.43 0.00
-            94.43 -49.75 0.00
-            95.75 -47.57 0.00
-            93.57 -46.25 0.00
-            92.25 -48.43 6.58
-            94.43 -49.75 6.58
-            95.75 -47.57 6.58
-            93.57 -46.25 6.58
-            111.32 -49.67 0.00
-            113.67 -48.68 0.00
-            112.68 -46.33 0.00
-            110.33 -47.32 0.00
-            111.32 -49.67 5.80
-            113.67 -48.68 5.80
-            112.68 -46.33 5.80
-            110.33 -47.32 5.80
-            130.04 -49.80 0.00
-            131.80 -47.96 0.00
-            129.96 -46.20 0.00
-            128.20 -48.04 0.00
-            130.04 -49.80 5.62
-            131.80 -47.96 5.62
-            129.96 -46.20 5.62
-            128.20 -48.04 5.62
-            149.42 -49.10 0.00
-            149.10 -46.58 0.00
-            146.58 -46.90 0.00
-            146.90 -49.42 0.00
-            149.42 -49.10 5.73
-            149.10 -46.58 5.73
-            146.58 -46.90 5.73
-            146.90 -49.42 5.73
-            167.64 -48.74 0.00
-            166.74 -46.36 0.00
-            164.36 -47.26 0.00
-            165.26 -49.64 0.00
-            167.64 -48.74 8.29
-            166.74 -46.36 8.29
-            164.36 -47.26 8.29
-            165.26 -49.64 8.29
-            185.69 -48.63 0.00
-            184.63 -46.31 0.00
-            182.31 -47.37 0.00
-            183.37 -49.69 0.00
-            185.69 -48.63 5.58
-            184.63 -46.31 5.58
-            182.31 -47.37 5.58
-            183.37 -49.69 5.58
-            203.79 -48.20 0.00
-            202.20 -46.21 0.00
-            200.21 -47.80 0.00
-            201.80 -49.79 0.00
-            203.79 -48.20 6.03
-            202.20 -46.21 6.03
-            200.21 -47.80 6.03
-            201.80 -49.79 6.03
-            221.79 -48.20 0.00
-            220.20 -46.21 0.00
-            218.21 -47.80 0.00
-            219.80 -49.79 0.00
-            221.79 -48.20 7.58
-            220.20 -46.21 7.58
-            218.21 -47.80 7.58
-            219.80 -49.79 7.58
-          ]
-        }
-        texCoord TextureCoordinate {
-          point [
-            0.000000 0.000000
-            1.000000 0.000000
-            0.000000 0.111111
-            1.000000 0.111111
-            0.000000 0.222222
-            1.000000 0.222222
-            0.000000 0.333333
-            1.000000 0.333333
-            0.000000 0.444444
-            1.000000 0.444444
-            0.000000 0.555556
-            1.000000 0.555556
-            0.000000 0.666667
-            1.000000 0.666667
-            0.000000 0.777778
-            1.000000 0.777778
-            0.000000 0.888889
-            1.000000 0.888889
-            0.000000 1.000000
-            1.000000 1.000000
-          ]
-        }
-        coordIndex [
-          4 0 2 6 -1
-          6 2 0 4 -1
-          5 1 3 7 -1
-          7 3 1 5 -1
-          12 8 10 14 -1
-          14 10 8 12 -1
-          13 9 11 15 -1
-          15 11 9 13 -1
-          20 16 18 22 -1
-          22 18 16 20 -1
-          21 17 19 23 -1
-          23 19 17 21 -1
-          28 24 26 30 -1
-          30 26 24 28 -1
-          29 25 27 31 -1
-          31 27 25 29 -1
-          36 32 34 38 -1
-          38 34 32 36 -1
-          37 33 35 39 -1
-          39 35 33 37 -1
-          44 40 42 46 -1
-          46 42 40 44 -1
-          45 41 43 47 -1
-          47 43 41 45 -1
-          52 48 50 54 -1
-          54 50 48 52 -1
-          53 49 51 55 -1
-          55 51 49 53 -1
-          60 56 58 62 -1
-          62 58 56 60 -1
-          61 57 59 63 -1
-          63 59 57 61 -1
-          68 64 66 70 -1
-          70 66 64 68 -1
-          69 65 67 71 -1
-          71 67 65 69 -1
-          76 72 74 78 -1
-          78 74 72 76 -1
-          77 73 75 79 -1
-          79 75 73 77 -1
-          84 80 82 86 -1
-          86 82 80 84 -1
-          85 81 83 87 -1
-          87 83 81 85 -1
-          92 88 90 94 -1
-          94 90 88 92 -1
-          93 89 91 95 -1
-          95 91 89 93 -1
-          100 96 98 102 -1
-          102 98 96 100 -1
-          101 97 99 103 -1
-          103 99 97 101 -1
-          108 104 106 110 -1
-          110 106 104 108 -1
-          109 105 107 111 -1
-          111 107 105 109 -1
-          116 112 114 118 -1
-          118 114 112 116 -1
-          117 113 115 119 -1
-          119 115 113 117 -1
-          124 120 122 126 -1
-          126 122 120 124 -1
-          125 121 123 127 -1
-          127 123 121 125 -1
-          132 128 130 134 -1
-          134 130 128 132 -1
-          133 129 131 135 -1
-          135 131 129 133 -1
-          140 136 138 142 -1
-          142 138 136 140 -1
-          141 137 139 143 -1
-          143 139 137 141 -1
-          148 144 146 150 -1
-          150 146 144 148 -1
-          149 145 147 151 -1
-          151 147 145 149 -1
-          156 152 154 158 -1
-          158 154 152 156 -1
-          157 153 155 159 -1
-          159 155 153 157 -1
-          164 160 162 166 -1
-          166 162 160 164 -1
-          165 161 163 167 -1
-          167 163 161 165 -1
-        ]
-        texCoordIndex [
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-          18 16 17 19 -1
-        ]
-      }
-    }
-  ]
-  boundingObject Group {
-    children [
-      Pose {
-        translation -230.00 -48.00 3.11
-        children [
-          Cylinder { height 6.23 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation -212.00 -48.00 3.26
-        children [
-          Cylinder { height 6.53 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation -194.00 -48.00 3.51
-        children [
-          Cylinder { height 7.01 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation -176.00 -48.00 4.02
-        children [
-          Cylinder { height 8.03 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation -158.00 -48.00 4.19
-        children [
-          Cylinder { height 8.39 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation -140.00 -48.00 3.45
-        children [
-          Cylinder { height 6.89 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation -122.00 -48.00 2.85
-        children [
-          Cylinder { height 5.69 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation -104.00 -48.00 2.84
-        children [
-          Cylinder { height 5.67 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation -86.00 -48.00 2.95
-        children [
-          Cylinder { height 5.91 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation -68.00 -48.00 3.63
-        children [
-          Cylinder { height 7.26 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation -50.00 -48.00 2.90
-        children [
-          Cylinder { height 5.81 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation 58.00 -48.00 3.18
-        children [
-          Cylinder { height 6.36 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation 76.00 -48.00 4.21
-        children [
-          Cylinder { height 8.42 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation 94.00 -48.00 3.29
-        children [
-          Cylinder { height 6.58 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation 112.00 -48.00 2.90
-        children [
-          Cylinder { height 5.80 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation 130.00 -48.00 2.81
-        children [
-          Cylinder { height 5.62 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation 148.00 -48.00 2.87
-        children [
-          Cylinder { height 5.73 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation 166.00 -48.00 4.15
-        children [
-          Cylinder { height 8.29 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation 184.00 -48.00 2.79
-        children [
-          Cylinder { height 5.58 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation 202.00 -48.00 3.02
-        children [
-          Cylinder { height 6.03 radius 0.22 }
-        ]
-      }
-      Pose {
-        translation 220.00 -48.00 3.79
-        children [
-          Cylinder { height 7.58 radius 0.22 }
-        ]
-      }
-    ]
-  }
 }
 Mavic2Pro {
   translation 0 0 0.1
@@ -2030,6 +4104,32 @@ Mavic2Pro {
     Accelerometer {
     }
     Altimeter {
+    }
+    DistanceSensor {
+      name "ahead"
+      type "laser"
+      translation 0.22 0 0.02
+      aperture 0.01
+      numberOfRays 1
+      lookupTable [ 0 0 0, 30 30 0 ]
+    }
+    DistanceSensor {
+      name "below"
+      type "laser"
+      translation 0 0 -0.05
+      rotation 0 1 0 1.5708
+      aperture 0.05
+      numberOfRays 1
+      lookupTable [ 0 0 0, 40 40 0 ]
+    }
+    DistanceSensor {
+      name "slope"
+      type "laser"
+      translation 0.24 0 0.03
+      rotation 0 1 0 0.25
+      aperture 0.02
+      numberOfRays 1
+      lookupTable [ 0 0 0, 2.5 0 0, 2.51 2.51 0, 40 40 0 ]
     }
   ]
   cameraSlot [

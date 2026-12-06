@@ -32,6 +32,7 @@
 #include <webots/accelerometer.h>
 #include <webots/altimeter.h>
 #include <webots/compass.h>
+#include <webots/distance_sensor.h>
 #include <webots/gps.h>
 #include <webots/gyro.h>
 #include <webots/inertial_unit.h>
@@ -107,6 +108,17 @@ static double lane_spacing = 1.0;
 #define HOVER_TIME 1.0
 #define CLIMB_RATE 0.7
 #define DESCENT_RATE 0.55
+#define CLEARANCE 2.0
+#define AHEAD_MAX 30.0
+#define BELOW_MAX 40.0
+#define SLOPE_MAX 40.0
+#define SLOPE_TILT 0.25
+#define AHEAD_REACT 16.0
+#define AHEAD_STOP 7.0
+#define ALT_CEILING 80.0
+#define EASE_SPEED 0.45
+#define LEVEL_PITCH 0.15
+#define CRUISE_SPEED 1.2
 #define LAND_ALT_BAND 0.35
 #define LAND_STABLE_TIME 0.8
 
@@ -181,6 +193,22 @@ static WbDeviceTag accel_dev;
 static WbDeviceTag gyro_dev;
 static WbDeviceTag imu_dev;
 static WbDeviceTag alt_dev;
+static WbDeviceTag ahead_dev;
+static WbDeviceTag below_dev;
+static WbDeviceTag slope_dev;
+static int obstacle_hold = 0;
+static int obstacle_announced = 0;
+static int climb_announced = 0;
+static int avoid_latched = 0;
+static int ease_down = 0;
+static int avoiding_now = 0;
+static double avoid_alt = 0.0;
+static double avoid_x = 0.0;
+static double avoid_y = 0.0;
+static double avoid_yaw = 0.0;
+static double speed_slew = 0.0;
+static int cross_committed = 0;
+static int args_taken = 0;
 static WbDeviceTag motor_fl;
 static WbDeviceTag motor_fr;
 static WbDeviceTag motor_rl;
@@ -1258,6 +1286,180 @@ static void hold_position(double goal_x, double goal_y, double altitude, double 
   command_move(forward, left, yaw, altitude);
 }
 
+static double beam_range(WbDeviceTag dev, double fallback) {
+  double value;
+
+  if (!dev)
+    return fallback;
+  value = wb_distance_sensor_get_value(dev);
+  if (!isfinite(value) || value < 0.2)
+    return fallback;
+  return value;
+}
+
+static int nose_level(void) {
+  return isfinite(nav.pitch) && isfinite(nav.roll) && fabs(nav.pitch) < LEVEL_PITCH && fabs(nav.roll) < 0.35;
+}
+
+static int moving_fast(void) {
+  return hypot(nav.vx, nav.vy) > CRUISE_SPEED;
+}
+
+/* aim_down is the sensor tilt below the nose. A return near flat ground is not a wall. */
+static int ray_is_ground(double range, double aim_down) {
+  double height;
+  double depression;
+  double ground;
+
+  height = nav.alt - home_alt;
+  depression = aim_down;
+  if (isfinite(nav.pitch))
+    depression += nav.pitch;
+  if (depression < 0.04 || height < 0.4)
+    return 0;
+  ground = height / sin(depression);
+  return range > ground * 0.75;
+}
+
+/* A nose-down beam meets flat ground. That range is not a wall. */
+static int ahead_is_wall(double range) {
+  if (range >= AHEAD_REACT)
+    return 0;
+  if (ray_is_ground(range, 0.0))
+    return 0;
+  return 1;
+}
+
+/*
+ * Fly the mission height, but climb while a forward beam is in a solid
+ * obstacle. Two metres of clearance, then a slow descent only after the nose
+ * is level. A new wall during that descent stops the descent first; the climb
+ * starts once the nose is level. At 80 m above the pad a wall that is still
+ * ahead holds the drone in place for a new command. Returns 1 while that hold
+ * is active.
+ */
+static int clearance_flight(double *altitude, double *speed) {
+  double ahead = beam_range(ahead_dev, AHEAD_MAX);
+  double below = beam_range(below_dev, BELOW_MAX);
+  double slope = beam_range(slope_dev, SLOPE_MAX);
+  double target = flight_z;
+  double desired;
+  double dt;
+  double depression;
+  double slope_raise = 0.0;
+  double slope_horiz = SLOPE_MAX;
+  double range = AHEAD_MAX;
+  int slope_wall = 0;
+  int wall;
+  int settle;
+  int level_wall;
+  int trust;
+
+  if (below < BELOW_MAX - 0.5 && isfinite(nav.alt)) {
+    double surface = nav.alt - below;
+    if (surface > home_alt + 0.8 && surface + CLEARANCE > target)
+      target = surface + CLEARANCE;
+  }
+
+  /* The tilted beam sees a roof that the level beam still flies over. */
+  depression = SLOPE_TILT + (isfinite(nav.pitch) ? nav.pitch : 0.0);
+  /* Under 2.5 m the ray is still on the airframe or the gear, not on a building. */
+  if (slope_dev && slope > 2.5 && slope < SLOPE_MAX - 0.5 && depression > 0.04 &&
+      !ray_is_ground(slope, SLOPE_TILT)) {
+    double surface = nav.alt - slope * sin(depression);
+    slope_horiz = slope * cos(depression);
+    if (surface > home_alt + 0.8) {
+      slope_raise = surface + CLEARANCE;
+      if (slope_raise > target)
+        target = slope_raise;
+      if (slope_horiz < AHEAD_REACT && slope_raise > nav.alt - 0.3)
+        slope_wall = 1;
+    }
+  }
+
+  wall = ahead_is_wall(ahead) || slope_wall;
+  if (ahead_is_wall(ahead))
+    range = ahead;
+  if (slope_wall && slope_horiz < range)
+    range = slope_horiz;
+  /* A nose-down pitch at the lip puts the beam back on the face we already cleared. */
+  level_wall = wall && nose_level() && range < AHEAD_STOP;
+  trust = !cross_committed || level_wall;
+  /* Climbing out of a nose-down cruise is what flips the airframe. Stop first. */
+  settle = wall && trust && (!nose_level() || moving_fast());
+
+  if (wall && trust) {
+    cross_committed = 0;
+    avoid_latched = 1;
+    avoid_x = nav.x + range * cos(nav.yaw);
+    avoid_y = nav.y + range * sin(nav.yaw);
+    avoid_yaw = nav.yaw;
+    if (nav.alt + CLEARANCE > avoid_alt)
+      avoid_alt = nav.alt + CLEARANCE;
+    if (slope_raise > avoid_alt)
+      avoid_alt = slope_raise;
+    if (settle) {
+      *speed = 0.0;
+      target = nav.alt;
+    } else {
+      if (nav.alt + 0.4 > target)
+        target = nav.alt + 0.4;
+      if (range < AHEAD_STOP)
+        *speed = 0.0;
+      else
+        *speed = FLIGHT_SPEED * (range - AHEAD_STOP) / (AHEAD_REACT - AHEAD_STOP);
+    }
+  } else {
+    *speed = FLIGHT_SPEED;
+  }
+  if (avoid_latched && !settle && target < avoid_alt)
+    target = avoid_alt;
+  if (avoid_latched) {
+    double along = (nav.x - avoid_x) * cos(avoid_yaw) + (nav.y - avoid_y) * sin(avoid_yaw);
+    int roof = below < BELOW_MAX - 0.5 && isfinite(nav.alt) && nav.alt - below > home_alt + 0.8;
+    int high = nav.alt + 0.3 >= avoid_alt;
+    if (!wall && along > 4.0 && !roof) {
+      avoid_latched = 0;
+      avoid_alt = 0.0;
+      cross_committed = 0;
+      ease_down = 1;
+    } else if (settle || (!high && along < 1.0)) {
+      *speed = 0.0;
+    } else if (high && along < 4.0 && !level_wall && !settle) {
+      cross_committed = 1;
+      *speed = FLIGHT_SPEED;
+    }
+  } else if (!wall) {
+    cross_committed = 0;
+  }
+  if (ease_down && !wall && !cross_committed) {
+    if (!nose_level() && target < nav.alt)
+      target = nav.alt;
+    if (*speed > EASE_SPEED)
+      *speed = EASE_SPEED;
+    if (nose_level() && nav.alt <= flight_z + 0.45 && target <= flight_z + 0.45)
+      ease_down = 0;
+  }
+  avoiding_now = wall && trust;
+  /* Spool speed both ways. A step into a climb or a hard brake pitch-flips the airframe. */
+  desired = *speed;
+  dt = wb_robot_get_basic_time_step() * 0.001;
+  if (dt < 1e-4)
+    dt = 0.032;
+  if (desired + 0.01 < speed_slew)
+    speed_slew = fmax(desired, speed_slew - 1.4 * dt);
+  else if (desired > speed_slew + 0.01)
+    speed_slew = fmin(desired, speed_slew + 0.7 * dt);
+  if (fabs(desired - speed_slew) < 0.05)
+    speed_slew = desired;
+  *speed = speed_slew;
+  if (target > home_alt + ALT_CEILING)
+    target = home_alt + ALT_CEILING;
+  *altitude = target;
+  /* At the ceiling the drone stops short of the face, so the hold is the react range. */
+  return wall && trust && range < AHEAD_REACT && nav.alt > home_alt + ALT_CEILING - 0.8;
+}
+
 /* Point the nose along the leg, and creep until that turn is underway. */
 static void guide_to(double goal_x, double goal_y, double altitude, double speed_cap, double dt) {
   const double dx = goal_x - nav.x;
@@ -1268,6 +1470,7 @@ static void guide_to(double goal_x, double goal_y, double altitude, double speed
 
   if (dist >= WAYPOINT_TOLERANCE) {
     yaw = atan2(dy, dx);
+    /* Turn before opening the speed. Cruise pitch sits near the level threshold, so only yaw gates it. */
     if (fabs(wrap_pi(yaw - nav.yaw)) > ALIGN_YAW)
       cap = fmin(cap, ALIGN_SPEED);
   }
@@ -1720,7 +1923,7 @@ static int start_from_panel(const char *message) {
   else if (strcmp(mode, "watch") == 0)
     task_kind = TASK_WATCH;
   else {
-    wb_robot_wwi_send_text("error Неизвестный режим. Пульт TX12 выбирается в Запуск.bat.");
+    wb_robot_wwi_send_text("error Неизвестный режим. Пульт TX12 выбирается на панели, в блоке «Кто управляет».");
     return 0;
   }
   if (!parse_number(field[2], &value) || !(value > 0.0) || value > 80.0) {
@@ -1801,6 +2004,15 @@ static int start_from_panel(const char *message) {
   mission_ok = 0;
   mission_announced = 0;
   abort_to_wait = 0;
+  obstacle_hold = 0;
+  obstacle_announced = 0;
+  climb_announced = 0;
+  avoid_latched = 0;
+  avoid_alt = 0.0;
+  ease_down = 0;
+  avoiding_now = 0;
+  cross_committed = 0;
+  speed_slew = 0.0;
   return_abandoned = 0;
   incomplete_reported = 0;
   fatal_failure = 0;
@@ -1882,6 +2094,15 @@ static void update_mission(double time, double dt) {
         origin_valid = 1;
         state = WAIT;
         next_panel_cfg = time;
+        if (!args_taken) {
+          const char *arg = wb_robot_get_custom_data();
+          args_taken = 1;
+          if (arg && strncmp(arg, "start|", 6) == 0) {
+            strncpy(pending_start, arg, sizeof(pending_start) - 1);
+            pending_start[sizeof(pending_start) - 1] = '\0';
+            pending_kind = 1;
+          }
+        }
         printf("mavic2pro_controller: waiting for Start in the robot window.\n");
         fflush(stdout);
         send_panel_cfg();
@@ -1962,7 +2183,6 @@ static void update_mission(double time, double dt) {
       break;
 
     case ZIGZAG_SCAN:
-      altitude_cmd = flight_z;
       if (!nav.position_reliable) {
         mission_ok = 0;
         enter_emergency();
@@ -1973,7 +2193,42 @@ static void update_mission(double time, double dt) {
         complete_pass(time);
         break;
       }
-      guide_to(waypoints[waypoint_index].x, waypoints[waypoint_index].y, altitude_cmd, FLIGHT_SPEED, dt);
+      {
+        double target = flight_z;
+        double cap = FLIGHT_SPEED;
+        int blocked = clearance_flight(&target, &cap);
+        altitude_ramp(target, target + 0.05 >= altitude_cmd ? CLIMB_RATE : DESCENT_RATE, dt);
+        if (blocked) {
+          if (!obstacle_announced) {
+            printf("Препятствие выше 80 м. Жду команду.\n");
+            fflush(stdout);
+            wb_robot_wwi_send_text("error Препятствие выше 80 м. Жду команду.");
+            obstacle_announced = 1;
+          }
+          obstacle_hold = 1;
+          leg_deadline = time + 30.0;
+          hold_position(nav.x, nav.y, altitude_cmd, yaw_slew, 0.0, dt);
+          break;
+        }
+        if (obstacle_hold || climb_announced) {
+          obstacle_hold = 0;
+          obstacle_announced = 0;
+        }
+        if (cap < FLIGHT_SPEED)
+          leg_deadline = time + 30.0;
+        if (avoiding_now) {
+          if (!climb_announced) {
+            printf("Впереди препятствие. Набираю высоту.\n");
+            fflush(stdout);
+            climb_announced = 1;
+          }
+        } else if (climb_announced && target <= flight_z + 0.5) {
+          printf("Препятствие пройдено. Возвращаюсь на высоту задания.\n");
+          fflush(stdout);
+          climb_announced = 0;
+        }
+        guide_to(waypoints[waypoint_index].x, waypoints[waypoint_index].y, altitude_cmd, cap, dt);
+      }
       if (waypoint_reached(waypoints[waypoint_index].x, waypoints[waypoint_index].y)) {
         waypoint_index++;
         if (waypoint_index >= waypoint_count)
@@ -1992,7 +2247,6 @@ static void update_mission(double time, double dt) {
       break;
 
     case RETURN_HOME:
-      altitude_cmd = flight_z;
       if (!nav.position_reliable) {
         fprintf(stderr,
                 "mavic2pro_controller: position lost on the way home. "
@@ -2002,7 +2256,37 @@ static void update_mission(double time, double dt) {
         command_hover(yaw_slew, altitude_cmd);
         break;
       }
-      guide_to(home_x, home_y, altitude_cmd, FLIGHT_SPEED, dt);
+      {
+        double target = flight_z;
+        double cap = FLIGHT_SPEED;
+        int blocked = clearance_flight(&target, &cap);
+        altitude_ramp(target, target + 0.05 >= altitude_cmd ? CLIMB_RATE : DESCENT_RATE, dt);
+        if (blocked) {
+          if (!obstacle_announced) {
+            printf("Препятствие выше 80 м. Жду команду.\n");
+            fflush(stdout);
+            wb_robot_wwi_send_text("error Препятствие выше 80 м. Жду команду.");
+            obstacle_announced = 1;
+          }
+          leg_deadline = time + 30.0;
+          hold_position(nav.x, nav.y, altitude_cmd, yaw_slew, 0.0, dt);
+          break;
+        }
+        if (cap < FLIGHT_SPEED)
+          leg_deadline = time + 30.0;
+        if (avoiding_now) {
+          if (!climb_announced) {
+            printf("Впереди препятствие. Набираю высоту.\n");
+            fflush(stdout);
+            climb_announced = 1;
+          }
+        } else if (climb_announced && target <= flight_z + 0.5) {
+          printf("Препятствие пройдено. Возвращаюсь на высоту задания.\n");
+          fflush(stdout);
+          climb_announced = 0;
+        }
+        guide_to(home_x, home_y, altitude_cmd, cap, dt);
+      }
       if (waypoint_reached(home_x, home_y)) {
         enter_landing(1);
       } else if (time > leg_deadline) {
@@ -2135,6 +2419,9 @@ int main(void) {
   gyro_dev = wb_robot_get_device("gyro");
   imu_dev = wb_robot_get_device("inertial unit");
   alt_dev = wb_robot_get_device("altimeter");
+  ahead_dev = wb_robot_get_device("ahead");
+  below_dev = wb_robot_get_device("below");
+  slope_dev = wb_robot_get_device("slope");
   motor_fl = wb_robot_get_device("front left propeller");
   motor_fr = wb_robot_get_device("front right propeller");
   motor_rl = wb_robot_get_device("rear left propeller");
@@ -2155,6 +2442,12 @@ int main(void) {
   wb_gyro_enable(gyro_dev, time_step);
   wb_inertial_unit_enable(imu_dev, time_step);
   wb_altimeter_enable(alt_dev, time_step);
+  if (ahead_dev)
+    wb_distance_sensor_enable(ahead_dev, time_step);
+  if (below_dev)
+    wb_distance_sensor_enable(below_dev, time_step);
+  if (slope_dev)
+    wb_distance_sensor_enable(slope_dev, time_step);
 
   motors[0] = motor_fl;
   motors[1] = motor_fr;

@@ -3,7 +3,8 @@ param(
   [Parameter(Mandatory = $true)][string]$Controller,
   [Parameter(Mandatory = $true)][string]$Out,
   [string]$Mission = "",
-  [string]$Radius = ""
+  [string]$Radius = "",
+  [switch]$HideWindow
 )
 $ErrorActionPreference = "Stop"
 if ($Controller -ne "mavic_manual" -and $Controller -ne "mavic2pro_controller") {
@@ -13,6 +14,13 @@ $text = [IO.File]::ReadAllText($World)
 $replaced = $text.Replace('controller "mavic_manual"', "controller `"$Controller`"")
 if ($replaced -eq $text -and $Controller -ne "mavic_manual") {
   throw "Controller field was not found in $World"
+}
+if ($HideWindow) {
+  $cleared = $replaced.Replace('window "mavic_panel"', 'window "<none>"')
+  if ($cleared -eq $replaced) {
+    throw "Window field was not found in $World"
+  }
+  $replaced = $cleared
 }
 $utf8 = New-Object System.Text.UTF8Encoding $false
 [IO.File]::WriteAllText($Out, $replaced, $utf8)
